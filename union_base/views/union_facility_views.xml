@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="union_facility_view_list" model="ir.ui.view">
+        <field name="name">union.facility.list</field>
+        <field name="model">union.facility</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="employer_id" />
+                <field name="unit_ids" widget="many2many_tags" />
+                <field name="hr_rep_id" />
+                <field name="member_count" />
+            </list>
+        </field>
+    </record>
+
+    <record id="union_facility_view_form" model="ir.ui.view">
+        <field name="name">union.facility.form</field>
+        <field name="model">union.facility</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active" />
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="e.g. Valley Memorial Hospital" /></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code" />
+                            <field name="employer_id" />
+                            <field name="street" />
+                            <field name="city" />
+                        </group>
+                        <group>
+                            <field name="hr_rep_id" />
+                            <field name="member_count" />
+                            <field name="active" invisible="1" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Bargaining Units" name="units">
+                            <field name="unit_ids" context="{'default_facility_id': id}">
+                                <list editable="bottom">
+                                    <field name="name" />
+                                    <field name="code" />
+                                    <field name="contract_id" />
+                                    <field name="member_count" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="HR and Management" name="employer_contacts">
+                            <field name="employer_contact_ids"
+                                   context="{'default_employer_role': 'hr', 'default_employer_facility_ids': [id]}">
+                                <list>
+                                    <field name="name" />
+                                    <field name="function" string="Title" />
+                                    <field name="employer_role" />
+                                    <field name="employer_reports_to_id" />
+                                    <field name="email" widget="email" />
+                                    <field name="phone" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="union_facility_view_search" model="ir.ui.view">
+        <field name="name">union.facility.search</field>
+        <field name="model">union.facility</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="employer_id" />
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]" />
+            </search>
+        </field>
+    </record>
+
+    <record id="union_facility_action" model="ir.actions.act_window">
+        <field name="name">Facilities</field>
+        <field name="res_model">union.facility</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the facilities where your members work</p>
+            <p>Each facility has its bargaining units, each with its own contract, and the HR
+                rep everything there goes through first.</p>
+        </field>
+    </record>
+</odoo>

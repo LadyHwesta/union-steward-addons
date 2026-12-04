@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="list_all_members" model="mailing.list">
+        <field name="name">All Members</field>
+        <field name="is_public" eval="False" />
+    </record>
+</odoo>

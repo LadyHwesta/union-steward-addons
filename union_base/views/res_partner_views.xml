@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Union fields on the Membership page membership.view_partner_form -->
+    <!-- already adds, same spot club_membership hooks in its own fields. -->
+    <record id="view_partner_form_union" model="ir.ui.view">
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="membership.view_partner_form" />
+        <field name="arch" type="xml">
+            <field name="membership_category_ids" position="after">
+                <field name="union_facility_id" invisible="employer_role" />
+                <field name="bargaining_unit_id" invisible="employer_role"
+                       required="union_facility_id" />
+                <field name="union_contract_id" invisible="not union_contract_id" />
+                <field name="job_classification" />
+                <field name="shift" />
+                <field name="contract_shift_notes" invisible="not shift or not contract_shift_notes" />
+                <field name="hire_date" />
+                <field name="is_steward" />
+                <field name="steward_unit_ids"
+                       invisible="not is_steward"
+                       widget="many2many_tags" />
+                <field name="steward_designated_date"
+                       invisible="not is_steward" />
+                <button name="action_mark_dues_current" type="object"
+                        string="Mark Dues Current"
+                        help="Record one year of dues as paid, without an invoice: for dues taken by payroll check-off."
+                        class="oe_stat_button" icon="fa-check-circle" />
+            </field>
+        </field>
+    </record>
+
+    <!-- HR and management: on the main page, where a contact is entered. -->
+    <record id="view_partner_form_employer_contact" model="ir.ui.view">
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="before">
+                <group name="union_employer_contact" invisible="is_company">
+                    <group string="Employer HR and Management">
+                        <field name="employer_role" />
+                        <field name="employer_facility_ids" widget="many2many_tags"
+                               invisible="not employer_role" />
+                        <field name="employer_reports_to_id" invisible="not employer_role" />
+                        <field name="employer_chain" invisible="not employer_chain" />
+                    </group>
+                    <group invisible="not employer_role">
+                        <div colspan="2" class="text-muted">
+                            An employer contact: email them from a grievance or meeting by adding them
+                            to "To". They never get a login or portal access, never follow anything, and
+                            are never filled in as a recipient for you.
+                        </div>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============ HR and management ============ -->
+    <record id="employer_contact_view_list" model="ir.ui.view">
+        <field name="name">employer.contact.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="HR and Management">
+                <field name="name" />
+                <field name="function" string="Title" />
+                <field name="employer_role" />
+                <field name="employer_facility_ids" widget="many2many_tags" />
+                <field name="employer_reports_to_id" />
+                <field name="email" widget="email" />
+                <field name="phone" class="o_force_ltr" optional="show" />
+            </list>
+        </field>
+    </record>
+
+    <record id="employer_contact_view_hierarchy" model="ir.ui.view">
+        <field name="name">employer.contact.hierarchy</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <hierarchy parent_field="employer_reports_to_id" child_field="employer_report_ids"
+                       icon="fa-sitemap" draggable="1">
+                <field name="name" />
+                <field name="function" />
+                <field name="employer_role" />
+                <templates>
+                    <t t-name="hierarchy-box">
+                        <div class="o_hierarchy_node_header d-flex justify-content-center align-items-center">
+                            <field name="name" />
+                        </div>
+                        <div class="o_hierarchy_node_body d-flex flex-column text-center">
+                            <field name="function" />
+                            <field name="employer_role" class="text-muted" />
+                        </div>
+                    </t>
+                </templates>
+            </hierarchy>
+        </field>
+    </record>
+
+    <record id="employer_contact_view_search" model="ir.ui.view">
+        <field name="name">employer.contact.search</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <search string="HR and Management">
+                <field name="name" />
+                <field name="function" string="Title" />
+                <field name="employer_facility_ids" />
+                <filter name="hr" string="HR" domain="[('employer_role', '=', 'hr')]" />
+                <filter name="management" string="Management" domain="[('employer_role', '=', 'management')]" />
+                <group>
+                    <filter name="group_by_role" string="HR or Management"
+                            context="{'group_by': 'employer_role'}" />
+                    <filter name="group_by_reports_to" string="Reports To"
+                            context="{'group_by': 'employer_reports_to_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="employer_contact_action" model="ir.actions.act_window">
+        <field name="name">HR and Management</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,hierarchy,form</field>
+        <field name="domain">[('employer_role', '!=', False)]</field>
+        <field name="context">{'default_employer_role': 'hr', 'default_is_company': False}</field>
+        <field name="search_view_id" ref="employer_contact_view_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the employer's HR and management people</p>
+            <p>So stewards can see who they're dealing with and where they sit: the
+                Hierarchy view shows who reports to whom. They're contacts only: no login,
+                no portal, never followers.</p>
+        </field>
+    </record>
+
+    <record id="employer_contact_action_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="employer_contact_view_list" />
+        <field name="act_window_id" ref="employer_contact_action" />
+    </record>
+
+    <record id="employer_contact_action_hierarchy" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">hierarchy</field>
+        <field name="view_id" ref="employer_contact_view_hierarchy" />
+        <field name="act_window_id" ref="employer_contact_action" />
+    </record>
+
+    <!-- ============ Stewards roster ============ -->
+    <record id="steward_roster_view_list" model="ir.ui.view">
+        <field name="name">steward.roster.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Stewards">
+                <field name="name" />
+                <field name="union_facility_id" />
+                <field name="bargaining_unit_id" />
+                <field name="steward_unit_ids" widget="many2many_tags" />
+                <field name="shift" />
+                <field name="steward_designated_date" />
+                <field name="email" widget="email" />
+                <field name="phone" class="o_force_ltr" optional="show" />
+            </list>
+        </field>
+    </record>
+
+    <record id="steward_roster_view_search" model="ir.ui.view">
+        <field name="name">steward.roster.search</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <search string="Stewards">
+                <field name="name" />
+                <field name="bargaining_unit_id" />
+                <field name="steward_unit_ids" />
+                <filter name="no_unit" string="No Unit Represented"
+                        domain="[('steward_unit_ids', '=', False)]" />
+                <group>
+                    <filter name="group_by_unit" string="Unit"
+                            context="{'group_by': 'bargaining_unit_id'}" />
+                    <filter name="group_by_shift" string="Shift"
+                            context="{'group_by': 'shift'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="steward_roster_action" model="ir.actions.act_window">
+        <field name="name">Stewards</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_steward', '=', True)]</field>
+        <field name="context">{'default_is_steward': True}</field>
+        <field name="search_view_id" ref="steward_roster_view_search" />
+        <field name="view_id" ref="steward_roster_view_list" />
+    </record>
+</odoo>
