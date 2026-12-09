@@ -10,6 +10,18 @@
                            statusbar_visible="planned,completed" />
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_outreach" type="object"
+                                class="oe_stat_button" icon="fa-address-book"
+                                invisible="not outreach_count">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="outreach_on_board_count" /> / <field name="outreach_count" />
+                                </span>
+                                <span class="o_stat_text">On Board</span>
+                            </div>
+                        </button>
+                    </div>
                     <div class="oe_title">
                         <h1><field name="name" placeholder="Action name" /></h1>
                     </div>
@@ -24,7 +36,51 @@
                             <field name="participant_ids" widget="many2many_tags" />
                         </group>
                     </group>
-                    <field name="notes" placeholder="Notes / outcome..." />
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Notes / outcome..." />
+                        </page>
+                        <page string="Outreach" name="outreach">
+                            <group>
+                                <field name="team_user_ids" widget="many2many_avatar_user"
+                                       options="{'no_create': True}" />
+                            </group>
+                            <div class="d-flex gap-2 mb-2">
+                                <button name="action_add_outreach_contacts" type="object"
+                                        string="Add Contacts" class="btn-secondary" icon="fa-plus" />
+                                <button name="action_split_outreach" type="object"
+                                        string="Split Between Team" class="btn-secondary"
+                                        icon="fa-random"
+                                        invisible="not outreach_unassigned_count or not team_user_ids" />
+                                <button name="action_open_outreach" type="object"
+                                        string="Open Outreach List" class="btn-secondary"
+                                        icon="fa-list" invisible="not outreach_count" />
+                            </div>
+                            <field name="outreach_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="partner_id" />
+                                    <field name="email" optional="show" />
+                                    <field name="phone" optional="hide" />
+                                    <field name="user_id" widget="many2one_avatar_user" />
+                                    <field name="state" widget="badge"
+                                           decoration-info="state == 'replied'"
+                                           decoration-warning="state == 'follow_up'"
+                                           decoration-success="state == 'on_board'"
+                                           decoration-danger="state == 'declined'" />
+                                    <field name="last_contact_date" optional="show" />
+                                </list>
+                            </field>
+                            <separator string="The email" />
+                            <p class="text-muted">
+                                {first_name}, {name} and {my_name} are filled in for each contact.
+                            </p>
+                            <group>
+                                <field name="outreach_subject" />
+                            </group>
+                            <field name="outreach_body" options="{'height': 200}"
+                                   placeholder="Hi {first_name}, ..." />
+                        </page>
+                    </notebook>
                 </sheet>
                 <chatter />
             </form>
