@@ -21,4 +21,8 @@ if [ ! -d "$DIR/.pgdata" ]; then
     exit 1
 fi
 mkdir -p "$DIR/.logs"
-pg_ctl -D "$DIR/.pgdata" -l "$DIR/.logs/postgres.log" start
+# -k: the socket goes in this folder's .sockets/ whatever the folder is
+# called now. postgresql.conf keeps the path from when setup.sh ran, which
+# broke the cluster when the repo folder was renamed (2026-12-08).
+mkdir -p "$DIR/.sockets"
+pg_ctl -D "$DIR/.pgdata" -l "$DIR/.logs/postgres.log" -o "-k $DIR/.sockets" start

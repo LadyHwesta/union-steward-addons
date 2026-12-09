@@ -26,6 +26,12 @@ if [ -z "$PG_PREFIX" ]; then
 fi
 export PATH="$PG_PREFIX/bin:$PATH"
 
+# A venv doesn't survive its folder being renamed or moved (its scripts keep
+# the old path): rebuild it when it no longer runs.
+if [ -d "$DIR/.venv" ] && ! "$DIR/.venv/bin/python3" -c "import babel" 2>/dev/null; then
+    echo "The venv is broken (folder renamed or moved?) - rebuilding it..."
+    rm -rf "$DIR/.venv"
+fi
 if [ ! -d "$DIR/.venv" ]; then
     echo "Creating venv..."
     python3 -m venv "$DIR/.venv"
