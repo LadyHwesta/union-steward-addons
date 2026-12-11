@@ -48,6 +48,10 @@ class UnionDirectAction(models.Model):
         help="Sent by Send Intro Email, or filled into the composer by the "
              "Email button. {first_name}, {name} and {my_name} are filled in "
              "for each contact.")
+    outreach_attachment_ids = fields.Many2many(
+        "ir.attachment", "union_direct_action_outreach_attachment_rel", "action_id",
+        "attachment_id", string="Email Attachments",
+        help="Attached to every email the message is sent in.")
     outreach_count = fields.Integer(compute="_compute_outreach_counts")
     outreach_on_board_count = fields.Integer(compute="_compute_outreach_counts")
     outreach_unassigned_count = fields.Integer(compute="_compute_outreach_counts")

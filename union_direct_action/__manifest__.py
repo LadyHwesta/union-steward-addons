@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Union Steward Suite - Direct Actions",
-    "version": "19.0.2.1.0",
+    "version": "19.0.2.2.0",
     "category": "Association",
     "summary": "Track pickets, rallies, petitions and other direct actions, and "
                "split outreach lists between the team",

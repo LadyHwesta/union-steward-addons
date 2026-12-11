@@ -135,3 +135,30 @@ class TestOutreach(TransactionCase):
             active_model="res.partner", active_ids=self.contacts[:2].ids,
         ).create({"action_id": self.action.id})
         self.assertEqual(wizard.partner_ids, self.contacts[:2])
+
+    def _attach_summary(self):
+        attachment = self.env["ir.attachment"].create({
+            "name": "summary.pdf", "raw": b"%PDF-1.4 one page",
+            "res_model": "union.direct_action", "res_id": self.action.id})
+        self.action.outreach_attachment_ids = attachment
+        return attachment
+
+    def test_send_intro_attaches_the_actions_files(self):
+        original = self._attach_summary()
+        rows = self._add(self.contacts[:3])
+        mine = rows.filtered(lambda r: r.user_id == self.ana)
+        mine.with_user(self.ana).action_send_intro()
+        for row in mine:
+            msg = row.message_ids.filtered(lambda m: m.message_type == "comment")[:1]
+            self.assertEqual(msg.attachment_ids.mapped("name"), ["summary.pdf"])
+            self.assertEqual(msg.attachment_ids.raw, b"%PDF-1.4 one page")
+            self.assertNotEqual(msg.attachment_ids, original, "each email holds its own copy")
+            self.assertEqual(msg.attachment_ids.res_id, row.id)
+
+    def test_email_button_attaches_the_actions_files(self):
+        self._attach_summary()
+        row = self._add(self.contacts[:1])
+        ctx = row.with_user(row.user_id).action_send_email()["context"]
+        attachments = self.env["ir.attachment"].browse(ctx["default_attachment_ids"])
+        self.assertEqual(attachments.mapped("name"), ["summary.pdf"])
+        self.assertEqual(attachments.res_model, "mail.compose.message")

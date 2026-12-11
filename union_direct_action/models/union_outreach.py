@@ -127,6 +127,15 @@ class UnionOutreach(models.Model):
             text = text.replace(key, value)
         return text
 
+    def _outreach_attachments(self, res_model, res_id):
+        """Copies of the action's email attachments for one email, so each
+        message holds its own and removing one from the action later leaves
+        what was sent intact."""
+        self.ensure_one()
+        return self.env["ir.attachment"].browse([
+            attachment.sudo().copy({"res_model": res_model, "res_id": res_id}).id
+            for attachment in self.action_id.outreach_attachment_ids])
+
     def action_send_email(self):
         """One contact: open the composer with the action's message filled in,
         to read over and adjust before it goes."""
@@ -142,6 +151,9 @@ class UnionOutreach(models.Model):
         }
         if action.outreach_body and not is_html_empty(action.outreach_body):
             ctx["default_body"] = self._outreach_render(action.outreach_body)
+        if action.outreach_attachment_ids:
+            ctx["default_attachment_ids"] = self._outreach_attachments(
+                "mail.compose.message", 0).ids
         return {
             "type": "ir.actions.act_window",
             "name": _("Email %s", self.partner_id.name),
@@ -172,6 +184,7 @@ class UnionOutreach(models.Model):
                 body=row._outreach_render(row.action_id.outreach_body),
                 subject=row.action_id.outreach_subject,
                 partner_ids=row.partner_id.ids,
+                attachment_ids=row._outreach_attachments(row._name, row.id).ids,
                 message_type="comment",
                 subtype_xmlid="mail.mt_comment",
             )

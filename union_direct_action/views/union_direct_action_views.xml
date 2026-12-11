@@ -79,6 +79,9 @@
                             </group>
                             <field name="outreach_body" options="{'height': 200}"
                                    placeholder="Hi {first_name}, ..." />
+                            <group>
+                                <field name="outreach_attachment_ids" widget="many2many_binary" />
+                            </group>
                         </page>
                     </notebook>
                 </sheet>
