@@ -33,6 +33,11 @@ you set up per contract, or install as a contract pack.
 - [`union_mailing/`](union_mailing/) - Email Marketing for the membership:
   an All Members list and one list per bargaining unit, kept up to date as
   members join, move between units or facilities, and leave.
+- [`union_my_day/`](union_my_day/) - a steward's day on My Day (the start
+  screen, `my_day` in [odoo-addons](https://github.com/LadyHwesta/odoo-addons)):
+  a graph of the union's activity across the top, and their grievances,
+  Weingarten meetings, direct actions and outreach, each followed by new
+  ones nobody has taken yet. Installs itself with My Day.
 
 Documents and in-browser editing (ONLYOFFICE) work with the suite through
 the separate `dms_onlyoffice` module in

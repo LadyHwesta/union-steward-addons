@@ -34,6 +34,7 @@
                             <field name="response_deadline_date" />
                             <field name="outcome" />
                             <field name="state" />
+                            <field name="date_closed" invisible="not date_closed" />
                         </group>
                     </group>
                     <notebook>

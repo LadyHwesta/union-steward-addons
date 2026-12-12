@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import format_date
 
 
 class UnionHardshipRequest(models.Model):
@@ -36,6 +37,14 @@ class UnionHardshipRequest(models.Model):
         compute="_compute_fund_balance",
         help="The fund's current balance, live - not stored, so it's "
              "always up to date.")
+
+    @api.depends("partner_id.name", "date_requested")
+    def _compute_display_name(self):
+        for request in self:
+            name = request.partner_id.name or self.env._("Hardship request")
+            request.display_name = (self.env._("%(name)s, requested %(date)s", name=name,
+                                               date=format_date(self.env, request.date_requested))
+                                    if request.date_requested else name)
 
     def _compute_fund_balance(self):
         balance = self._fund_balance()

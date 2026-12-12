@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Union Steward Suite - Hardship Fund",
-    "version": "19.0.2.0.0",
+    "version": "19.0.2.1.0",
     "category": "Association",
     "summary": "Member hardship-fund requests with a real, GL-backed fund "
                "balance",

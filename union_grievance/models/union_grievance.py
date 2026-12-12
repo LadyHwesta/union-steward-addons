@@ -66,6 +66,10 @@ class UnionGrievance(models.Model):
     state = fields.Selection(
         [("open", "Open"), ("closed", "Closed")],
         default="open", tracking=True)
+    date_closed = fields.Date(
+        readonly=True, copy=False,
+        help="When the grievance was closed. Set when it closes, cleared if it "
+             "reopens.")
     is_overdue = fields.Boolean(
         compute="_compute_is_overdue",
         help="The response deadline has passed and the grievance is still "
@@ -73,6 +77,14 @@ class UnionGrievance(models.Model):
              "today's date, not just this record's own fields - a search "
              "filter for this uses a plain date comparison instead (see "
              "the search view), which stays correct as days pass.")
+
+    @api.depends("partner_id.name", "track_id.name")
+    def _compute_display_name(self):
+        """'Grievant: procedure', so to-dos, the chatter and links read as a
+        grievance, not 'union.grievance,12'."""
+        for grievance in self:
+            grievance.display_name = ": ".join(
+                filter(None, [grievance.partner_id.name, grievance.track_id.name])) or self.env._("Grievance")
 
     @api.depends("response_deadline_date", "state")
     def _compute_is_overdue(self):
@@ -162,10 +174,22 @@ class UnionGrievance(models.Model):
                 vals["step_id"] = track.step_ids[0].id
         grievances = super().create(vals_list)
         grievances._sync_deadline_activity()
+        grievances._sync_date_closed()
         return grievances
 
     def write(self, vals):
         result = super().write(vals)
         if {"response_deadline_date", "steward_id", "state"} & set(vals):
             self._sync_deadline_activity()
+        if "state" in vals:
+            self._sync_date_closed()
         return result
+
+    def _sync_date_closed(self):
+        today = fields.Date.context_today(self)
+        closing = self.filtered(lambda g: g.state == "closed" and not g.date_closed)
+        if closing:
+            super(UnionGrievance, closing).write({"date_closed": today})
+        reopened = self.filtered(lambda g: g.state != "closed" and g.date_closed)
+        if reopened:
+            super(UnionGrievance, reopened).write({"date_closed": False})

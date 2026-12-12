@@ -58,6 +58,12 @@ class UnionWeingartenMeeting(models.Model):
     notes = fields.Text(help="What actually happened - in addition to the "
                               "chatter log above, for a longer write-up.")
 
+    @api.depends("partner_id.name", "subject")
+    def _compute_display_name(self):
+        for meeting in self:
+            name = meeting.partner_id.name or self.env._("Weingarten meeting")
+            meeting.display_name = f"{name}: {meeting.subject}" if meeting.subject else name
+
     @api.depends("request_date", "scheduled_date", "unit_id.contract_id.release_notice_hours")
     def _compute_release_requested_late(self):
         for meeting in self:

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Union Steward Suite - Weingarten Meetings",
-    "version": "19.0.3.0.0",
+    "version": "19.0.3.1.0",
     "category": "Association",
     "summary": "Track investigatory interviews and steward representation "
                "requests (Weingarten rights)",
