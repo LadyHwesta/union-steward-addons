@@ -6,11 +6,11 @@
         <field name="name">Running the Hardship Fund</field>
         <field name="image_1920" type="base64" file="union_elearning_hardship_fund/static/img/cover_hardship_fund.png" />
         <field name="channel_type">training</field>
-        <field name="description" type="html"><p>Take a member's request from first contact to payment, fairly and privately, with books that always show what's left.</p></field>
+        <field name="description" type="html"><p>For the fund's committee: take a request from first contact to payment, fairly and privately, with a record that stands up and books that always show what's left.</p></field>
         <field name="visibility">members</field>
         <field name="enroll">invite</field>
         <field name="is_published" eval="True" />
-        <field name="enroll_group_ids" eval="[(6, 0, [])]" />
+        <field name="enroll_group_ids" eval="[(6, 0, [ref('union_hardship_fund.group_hardship_committee'), ])]" />
     </record>
     <record id="channel_hardship_fund_s1" model="slide.slide">
         <field name="channel_id" ref="channel_hardship_fund" />
@@ -22,56 +22,102 @@
     <record id="channel_hardship_fund_s1_l1" model="slide.slide">
         <field name="channel_id" ref="channel_hardship_fund" />
         <field name="is_published" eval="True" />
-        <field name="name">Taking a request</field>
+        <field name="name">Who does what</field>
         <field name="slide_category">article</field>
         <field name="sequence">11</field>
-        <field name="html_content" type="html"><div class="oe-course-content"><p>Someone asking for help is often having one of the worst weeks of their life. Quick, kind and private matters as much as accurate.</p><ol class="oe-steps"><li><p>Open <span class="oe-path">Union › Hardship Fund</span> and click <strong>New</strong>.</p></li><li><p>Choose the <strong>Member</strong> and enter the <strong>Amount Requested</strong>.</p></li><li><p>Write the reason in a sentence or two: enough to decide on, and no more.</p></li><li><p>Add the <strong>Reviewing Steward(s)</strong>. Two people is safer than one.</p></li><li><p>Click <strong>Start Review</strong> once someone is looking at it.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_hardship_fund/static/img/request.png" alt="A hardship request under review, with the fund's current balance at the top, the amount requested and the reviewing stewards" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>the fund's balance is right there while you decide.</p></div><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Who can see this</span><p>Every steward can open hardship requests, not only the reviewers. Leave out diagnoses and family details. If you had to see a document, note that you saw it instead of attaching it.</p></div></div></div></field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>The fund has its own committee. Being on it opens hardship requests, and nothing else in the union's files.</p><div class="oe-diagram"><div class="oe-flow"><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-inbox" /></span>Submitted</div><span class="oe-flow-arrow"><i class="fa fa-long-arrow-right" /></span><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-search" /></span>Under Review</div><span class="oe-flow-arrow"><i class="fa fa-long-arrow-right" /></span><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-check" /></span>Approved</div><span class="oe-flow-arrow"><i class="fa fa-long-arrow-right" /></span><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-money" /></span>Paid</div></div></div><table class="table table-sm"><thead><tr><th>Who</th><th>What they do</th></tr></thead><tbody><tr><td>Any steward</td><td>Enters a request for a member, and hears the outcome. They can't see other requests, or the committee's discussion.</td></tr><tr><td>Chair, reviewers and secretary</td><td>Review requests and vote.</td></tr><tr><td>Treasurer</td><td>Pays approved requests and records it. Has no vote unless your union gives them one.</td></tr></tbody></table><p>Two matching votes decide a request, unless your fund is set up differently.</p><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Keep it in the committee</span><p>Someone asking for help is often having one of the worst weeks of their life. Don't discuss a request outside the committee, even with another steward.</p></div></div></div></field>
     </record>
     <record id="channel_hardship_fund_s1_l2" model="slide.slide">
         <field name="channel_id" ref="channel_hardship_fund" />
         <field name="is_published" eval="True" />
-        <field name="name">Deciding</field>
+        <field name="name">Entering a request</field>
         <field name="slide_category">article</field>
         <field name="sequence">12</field>
-        <field name="html_content" type="html"><div class="oe-course-content"><p>Use the rules your union has written down, the same way for everyone. If there aren't any yet, agree them before the next request: who qualifies, the most you'll give, and how often.</p><ul><li>Check <strong>Current Fund Balance</strong> at the top of the request.</li><li>To give less than was asked, type the <strong>Amount Approved</strong> first. Left empty, the full amount is used.</li><li>Click <strong>Approve</strong> or <strong>Deny</strong>. If you deny it, fill in the <strong>Denial Reason</strong>.</li></ul><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">The balance won't stop you</span><p>You can approve and pay more than the fund holds, and approved requests that aren't paid yet aren't taken off the balance. Add those up yourself first.</p></div></div><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">Requests from a friend, a relative or yourself</span><p>Hand them to another steward. The system doesn't stop you from approving your own request, so your union's rules have to.</p></div></div><p>Then tell the member yourself. If the answer is no, say why and mention any other help you know of.</p></div></field>
+        <field name="html_content" type="html"><div class="oe-course-content"><ol class="oe-steps"><li><p>Open <span class="oe-path">Union › Hardship Fund › Requests</span> and click <strong>New</strong>.</p></li><li><p>Choose the <strong>Member</strong>, and the <strong>Purpose</strong> it's for.</p></li><li><p>Enter the <strong>Amount Requested</strong>.</p></li><li><p>Write the <strong>Reason</strong> in a sentence or two: enough to decide on, and no more.</p></li></ol><p>The chair gets a to-do to start the review.</p><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">No diagnoses</span><p>Write <em>unpaid medical leave</em>, not the illness. If you had to see a private document, note that you saw it instead of attaching it.</p></div></div></div></field>
     </record>
     <record id="channel_hardship_fund_s2" model="slide.slide">
         <field name="channel_id" ref="channel_hardship_fund" />
         <field name="is_published" eval="True" />
-        <field name="name">The money</field>
+        <field name="name">Deciding</field>
         <field name="is_category" eval="True" />
         <field name="sequence">22</field>
     </record>
     <record id="channel_hardship_fund_s2_l1" model="slide.slide">
         <field name="channel_id" ref="channel_hardship_fund" />
         <field name="is_published" eval="True" />
-        <field name="name">Paying a request</field>
+        <field name="name">Reviewing, and the case record</field>
         <field name="slide_category">article</field>
         <field name="sequence">23</field>
-        <field name="html_content" type="html"><div class="oe-course-content"><div class="oe-diagram"><div class="oe-flow"><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-inbox" /></span>Submitted</div><span class="oe-flow-arrow"><i class="fa fa-long-arrow-right" /></span><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-search" /></span>Under Review</div><span class="oe-flow-arrow"><i class="fa fa-long-arrow-right" /></span><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-check" /></span>Approved</div><span class="oe-flow-arrow"><i class="fa fa-long-arrow-right" /></span><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-money" /></span>Paid</div></div></div><p><strong>Mark Paid records the payment in your books. It doesn't send any money.</strong> So:</p><ol class="oe-steps"><li><p>Pay the member the way your union does: a check or a transfer.</p></li><li><p>Open the approved request and click <strong>Mark Paid</strong>.</p></li><li><p>The <strong>Disbursement Entry</strong> appears, and the fund's balance goes down.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_hardship_fund/static/img/paid.png" alt="A paid request showing the amount approved, the disbursement entry and the fund's lower balance" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>paid, with its entry in the books.</p></div><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">Not allowed?</span><p>Approving is open to any steward, but Mark Paid needs accounting rights too. Having one person approve and your treasurer pay is good practice anyway.</p></div></div><p>The entry is dated the day you click, so do it the day you pay.</p></div></field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>Click <strong>Start Review</strong>. Everyone who can vote gets a to-do. From here on, the steward who entered the request can see its status but not the discussion.</p><div class="oe-diagram"><img src="/union_elearning_hardship_fund/static/img/request.png" alt="A hardship request under review, with buttons to vote, recuse and withdraw, and the amount the fund has available" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>what's available already leaves out approved requests that aren't paid yet.</p></div><p>Fill in the <strong>Case Record</strong> tab as you go:</p><ul><li><strong>How the Need Was Checked</strong>: what you saw or confirmed.</li><li><strong>Why They Were Chosen</strong>: which of your written criteria they meet.</li><li><strong>Relationship to the Fund's People</strong>: whether the member is related to anyone who runs or pays for the fund.</li></ul><div class="oe-diagram"><img src="/union_elearning_hardship_fund/static/img/case.png" alt="The Case Record tab with how the need was checked, why the member was chosen and their relationship to the fund's people" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>write it so someone could understand it in three years.</p></div><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">Why it matters</span><p>The IRS expects a charity to be able to show who it helped, how much, why, how they were chosen, and any relationship to the people behind it. If your fund is a charity, a request can't be approved until this is complete.</p></div></div><p>To give a different amount, change <strong>Amount to Approve</strong>. If anyone has voted, everyone votes again on the new amount.</p></div></field>
     </record>
     <record id="channel_hardship_fund_s2_l2" model="slide.slide">
         <field name="channel_id" ref="channel_hardship_fund" />
         <field name="is_published" eval="True" />
-        <field name="name">Money coming in</field>
+        <field name="name">Voting</field>
         <field name="slide_category">article</field>
         <field name="sequence">24</field>
-        <field name="html_content" type="html"><div class="oe-course-content"><p>The fund is a tag in your accounts called <em>Hardship Fund</em>. Anything with that tag counts towards the balance. To record a contribution:</p><ol class="oe-steps"><li><p>In Accounting (it may be called Invoicing), open <strong>Journal Entries</strong> and click <strong>New</strong>.</p></li><li><p>Add a line for the account the money went into, as a debit.</p></li><li><p>Add a line for the income account, as a credit, and set its <strong>Analytic Distribution</strong> to <strong>Hardship Fund, 100%</strong>.</p></li><li><p>Click <strong>Post</strong>, then open any request and check that the balance went up.</p></li></ol><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Tag only the income line</span><p>If both lines have the tag they cancel out, and the balance doesn't change.</p></div></div><p>If money arrives as a bank statement line, use the same tag when you match it to the income account.</p></div></field>
+        <field name="html_content" type="html"><div class="oe-course-content"><ol class="oe-steps"><li><p>Read the request and the case record.</p></li><li><p>Discuss it with <strong>Log note</strong>. Never use Send message for this: it can go outside the committee.</p></li><li><p>Click <strong>Vote to Approve</strong> or <strong>Vote to Deny</strong>.</p></li><li><p>Tick that you have no conflict of interest, add your reasons, and click <strong>Vote</strong>.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_hardship_fund/static/img/vote.png" alt="The voting window with the amount, the decision, a comment and a box to confirm there's no conflict of interest" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>your vote is kept with the case.</p></div><p>The request is decided as soon as there are enough matching votes. You can change your vote until then by voting again.</p><ul><li>The limits in the fund's settings are checked for you: the most per request, the most per person in 12 months, and what the fund has left.</li><li>The steward who entered the request is told the outcome, not the reasons.</li><li>Tell the member personally. If the answer is no, say why and mention any other help you know of.</li></ul></div></field>
     </record>
     <record id="channel_hardship_fund_s2_l3" model="slide.slide">
         <field name="channel_id" ref="channel_hardship_fund" />
         <field name="is_published" eval="True" />
-        <field name="name">First-time setup</field>
+        <field name="name">When to recuse yourself</field>
         <field name="slide_category">article</field>
         <field name="sequence">25</field>
-        <field name="html_content" type="html"><div class="oe-course-content"><p>Mark Paid won't work until two accounts are chosen. It takes an administrator, once:</p><ol class="oe-steps"><li><p>Open <strong>Settings</strong> and find <strong>Hardship Fund</strong>.</p></li><li><p><strong>Hardship Fund Disbursement Account</strong>: the expense account for money given out.</p></li><li><p><strong>Hardship Fund Payable/Cash Account</strong>: where the payment comes from.</p></li><li><p>Click <strong>Save</strong>.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_hardship_fund/static/img/settings.png" alt="The Hardship Fund settings with a disbursement account and a payable or cash account chosen" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>ask your treasurer which two accounts to use.</p></div><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">If you import bank statements</span><p>Choose <strong>Outstanding Payments</strong> for the second one, not the bank account. The payment is then matched when the statement comes in. With the bank account itself, it would be counted twice.</p></div></div><div class="oe-callout oe-callout-good"><span class="oe-callout-icon"><i class="fa fa-lightbulb-o" /></span><div><span class="oe-callout-label">Try it</span><p>Follow one small real request all the way through, and check the balance before and after.</p></div></div></div></field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>Recuse yourself if you're related to the member, close to them, or could gain from the decision. That means staying out of the <strong>discussion</strong> as well as the vote.</p><ol class="oe-steps"><li><p>Click <strong>Recuse</strong> on the request.</p></li><li><p>Choose the reason and click <strong>Recuse</strong>.</p></li></ol><p>The request then disappears from your list. You can't open it, see its messages or vote on it. The case record shows that you were recused, and why.</p><ul><li>Your own request is recused for you when its review starts.</li><li>Your fund may also do this for requests from your own facility.</li><li>If someone should have recused themselves and hasn't, a fund manager can do it for them.</li></ul><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">It can't be undone</span><p>If you aren't sure, ask the chair before you read any further.</p></div></div></div></field>
+    </record>
+    <record id="channel_hardship_fund_s3" model="slide.slide">
+        <field name="channel_id" ref="channel_hardship_fund" />
+        <field name="is_published" eval="True" />
+        <field name="name">The money</field>
+        <field name="is_category" eval="True" />
+        <field name="sequence">35</field>
+    </record>
+    <record id="channel_hardship_fund_s3_l1" model="slide.slide">
+        <field name="channel_id" ref="channel_hardship_fund" />
+        <field name="is_published" eval="True" />
+        <field name="name">Paying a request</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">36</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p><strong>Mark Paid records the payment in the books. It doesn't send any money.</strong> So, if you're the treasurer:</p><ol class="oe-steps"><li><p>Pay the member the way your fund does: a check or a transfer.</p></li><li><p>On the <strong>Payment</strong> tab, enter the <strong>Check or Transfer Number</strong>.</p></li><li><p>Click <strong>Mark Paid</strong>. The payment is added to the books, and the balance goes down.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_hardship_fund/static/img/paid.png" alt="A paid request with its Payment tab showing the check number, date and who recorded it" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>paid, and in the books.</p></div><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">You voted on this request?</span><p>Then someone else has to record the payment, unless your fund's settings allow it. Two people for every payment protects the fund, and you.</p></div></div><div class="oe-callout oe-callout-good"><span class="oe-callout-icon"><i class="fa fa-lightbulb-o" /></span><div><span class="oe-callout-label">For the file</span><p>Click the gear, then <strong>Print</strong>, then <strong>Case Record</strong> for a PDF with the votes and recusals on it.</p></div></div></div></field>
+    </record>
+    <record id="channel_hardship_fund_s3_l2" model="slide.slide">
+        <field name="channel_id" ref="channel_hardship_fund" />
+        <field name="is_published" eval="True" />
+        <field name="name">Money coming in</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">37</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>The fund is a tag in the accounts called <em>Hardship Fund</em>. Anything with that tag, in the fund's own books, counts towards the balance. To record a contribution:</p><ol class="oe-steps"><li><p>In Accounting (it may be called Invoicing), open <strong>Journal Entries</strong> and click <strong>New</strong>.</p></li><li><p>Add a line for the account the money went into, as a debit.</p></li><li><p>Add a line for the income account, as a credit, and set its <strong>Analytic Distribution</strong> to <strong>Hardship Fund, 100%</strong>.</p></li><li><p>Click <strong>Post</strong>, then check that the balance went up in <span class="oe-path">Union › Hardship Fund › Fund Settings</span>.</p></li></ol><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Tag only the income line</span><p>If both lines have the tag they cancel out, and the balance doesn't change.</p></div></div><p>If money arrives as a bank statement line, use the same tag when you match it to the income account.</p></div></field>
+    </record>
+    <record id="channel_hardship_fund_s4" model="slide.slide">
+        <field name="channel_id" ref="channel_hardship_fund" />
+        <field name="is_published" eval="True" />
+        <field name="name">Setting it up</field>
+        <field name="is_category" eval="True" />
+        <field name="sequence">47</field>
+    </record>
+    <record id="channel_hardship_fund_s4_l1" model="slide.slide">
+        <field name="channel_id" ref="channel_hardship_fund" />
+        <field name="is_published" eval="True" />
+        <field name="name">The fund's settings</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">48</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>Every union runs its fund its own way. A fund manager sets yours in <span class="oe-path">Union › Hardship Fund › Fund Settings</span>.</p><div class="oe-diagram"><img src="/union_elearning_hardship_fund/static/img/settings.png" alt="Fund Settings with who runs the fund, how decisions are made, the limits and the accounts" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>match these to your by-laws.</p></div><ul><li><strong>Run By</strong>: the union itself, or a separate organization. A separate one needs its own company in Odoo, so its money and books stay apart.</li><li><strong>501(c)(3) Charity</strong>: only if it is one. It turns on the complete case record.</li><li><strong>Decisions</strong>: how many votes, whether a voter can also pay, and who's recused.</li><li><strong>Limits</strong>: 0 means no limit.</li><li><strong>Assistance Account</strong> and <strong>Paid From</strong>: Mark Paid won't work until both are chosen. You need accounting rights to see them.</li></ul><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">If you import bank statements</span><p>Choose <strong>Outstanding Payments</strong> for Paid From, not the bank account. The payment is then matched when the statement comes in. With the bank account itself, it would be counted twice.</p></div></div></div></field>
+    </record>
+    <record id="channel_hardship_fund_s4_l2" model="slide.slide">
+        <field name="channel_id" ref="channel_hardship_fund" />
+        <field name="is_published" eval="True" />
+        <field name="name">Building the committee</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">49</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>This works the same for a steward from another facility, or for someone who's never used this system.</p><ol class="oe-steps"><li><p>Open <span class="oe-path">Union › Hardship Fund › Committee</span> and click <strong>New</strong>.</p></li><li><p>Choose the person, or type their name to add them. Enter their email address and <strong>Facility</strong>.</p></li><li><p>Choose their <strong>Role</strong> and when their term starts and ends.</p></li><li><p>Have them sign your confidentiality and conflict of interest agreement. Enter the date in <strong>Agreement Signed</strong>, and attach the signed copy.</p></li><li><p>Click <strong>Give Access</strong>. If they have no login, they're emailed an invitation to choose a password.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_hardship_fund/static/img/committee.png" alt="The Committee list with each member's role, facility, term, agreement date and whether they can open requests" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>who's on the committee, from where, and until when.</p></div><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">No Give Access button?</span><p>Only an administrator can create logins. Ask them to open this page.</p></div></div><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Don't give them the Steward right</span><p>It would open your facility's grievances and Weingarten meetings to them. Give Access is all they need.</p></div></div><p>When a term ends, their access ends the next day by itself. If someone leaves early, archive them in the Committee list. A login made only for the committee is closed at the same time.</p></div></field>
     </record>
     <record id="channel_hardship_fund_quiz" model="slide.slide">
         <field name="channel_id" ref="channel_hardship_fund" />
         <field name="is_published" eval="True" />
         <field name="name">Check what you've learned</field>
         <field name="slide_category">quiz</field>
-        <field name="sequence">75</field>
+        <field name="sequence">99</field>
     </record>
     <record id="channel_hardship_fund_q1" model="slide.question">
         <field name="slide_id" ref="channel_hardship_fund_quiz" />
@@ -99,70 +145,93 @@
     <record id="channel_hardship_fund_q2" model="slide.question">
         <field name="slide_id" ref="channel_hardship_fund_quiz" />
         <field name="sequence">2</field>
-        <field name="question">The fund has $1,000. You approve $800, then another request for $500. What happens?</field>
+        <field name="question">Your cousin asks the fund for help. What do you do?</field>
     </record>
     <record id="channel_hardship_fund_q2_a1" model="slide.answer">
         <field name="question_id" ref="channel_hardship_fund_q2" />
         <field name="sequence">1</field>
-        <field name="text_value">Odoo refuses the second one</field>
+        <field name="text_value">Join the discussion but don't vote</field>
         <field name="is_correct" eval="False" />
     </record>
     <record id="channel_hardship_fund_q2_a2" model="slide.answer">
         <field name="question_id" ref="channel_hardship_fund_q2" />
         <field name="sequence">2</field>
-        <field name="text_value">Odoo changes it to $200</field>
+        <field name="text_value">Vote, and mention it in your comment</field>
         <field name="is_correct" eval="False" />
     </record>
     <record id="channel_hardship_fund_q2_a3" model="slide.answer">
         <field name="question_id" ref="channel_hardship_fund_q2" />
         <field name="sequence">3</field>
-        <field name="text_value">Odoo lets you: you have to add up the approved requests yourself</field>
+        <field name="text_value">Click Recuse, and stay out of the discussion and the vote</field>
         <field name="is_correct" eval="True" />
     </record>
     <record id="channel_hardship_fund_q3" model="slide.question">
         <field name="slide_id" ref="channel_hardship_fund_quiz" />
         <field name="sequence">3</field>
-        <field name="question">Which line of a contribution gets the Hardship Fund tag?</field>
+        <field name="question">Someone from another hospital joins the committee. What access do they get?</field>
     </record>
     <record id="channel_hardship_fund_q3_a1" model="slide.answer">
         <field name="question_id" ref="channel_hardship_fund_q3" />
         <field name="sequence">1</field>
-        <field name="text_value">Only the income line</field>
+        <field name="text_value">Give Access, from the Committee list</field>
         <field name="is_correct" eval="True" />
     </record>
     <record id="channel_hardship_fund_q3_a2" model="slide.answer">
         <field name="question_id" ref="channel_hardship_fund_q3" />
         <field name="sequence">2</field>
-        <field name="text_value">Only the bank line</field>
+        <field name="text_value">The Steward right</field>
         <field name="is_correct" eval="False" />
     </record>
     <record id="channel_hardship_fund_q3_a3" model="slide.answer">
         <field name="question_id" ref="channel_hardship_fund_q3" />
         <field name="sequence">3</field>
-        <field name="text_value">Both lines</field>
+        <field name="text_value">An administrator login</field>
         <field name="is_correct" eval="False" />
     </record>
     <record id="channel_hardship_fund_q4" model="slide.question">
         <field name="slide_id" ref="channel_hardship_fund_quiz" />
         <field name="sequence">4</field>
-        <field name="question">Who can open a hardship request?</field>
+        <field name="question">One person has voted, and you change the amount to approve. What happens?</field>
     </record>
     <record id="channel_hardship_fund_q4_a1" model="slide.answer">
         <field name="question_id" ref="channel_hardship_fund_q4" />
         <field name="sequence">1</field>
-        <field name="text_value">Only the reviewing stewards</field>
+        <field name="text_value">Their vote counts for the new amount</field>
         <field name="is_correct" eval="False" />
     </record>
     <record id="channel_hardship_fund_q4_a2" model="slide.answer">
         <field name="question_id" ref="channel_hardship_fund_q4" />
         <field name="sequence">2</field>
-        <field name="text_value">Every steward</field>
+        <field name="text_value">Everyone votes again</field>
         <field name="is_correct" eval="True" />
     </record>
     <record id="channel_hardship_fund_q4_a3" model="slide.answer">
         <field name="question_id" ref="channel_hardship_fund_q4" />
         <field name="sequence">3</field>
-        <field name="text_value">Every member</field>
+        <field name="text_value">The request is denied</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_hardship_fund_q5" model="slide.question">
+        <field name="slide_id" ref="channel_hardship_fund_quiz" />
+        <field name="sequence">5</field>
+        <field name="question">Which line of a contribution gets the Hardship Fund tag?</field>
+    </record>
+    <record id="channel_hardship_fund_q5_a1" model="slide.answer">
+        <field name="question_id" ref="channel_hardship_fund_q5" />
+        <field name="sequence">1</field>
+        <field name="text_value">Only the income line</field>
+        <field name="is_correct" eval="True" />
+    </record>
+    <record id="channel_hardship_fund_q5_a2" model="slide.answer">
+        <field name="question_id" ref="channel_hardship_fund_q5" />
+        <field name="sequence">2</field>
+        <field name="text_value">Only the bank line</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_hardship_fund_q5_a3" model="slide.answer">
+        <field name="question_id" ref="channel_hardship_fund_q5" />
+        <field name="sequence">3</field>
+        <field name="text_value">Both lines</field>
         <field name="is_correct" eval="False" />
     </record>
 </odoo>

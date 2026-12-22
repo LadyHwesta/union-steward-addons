@@ -1,35 +1,59 @@
 # Union Steward Suite - Hardship Fund
 
-A union's hardship fund is usually its own,
-internally-run member-assistance program, not a contractual benefit. Its
-design mirrors this ecosystem's already-proven non-profit fund-accounting
-*pattern* (one analytic account that every contribution and disbursement
-gets tagged to, so the balance is a real GL number) without depending on
-the `nonprofit-addons` repo itself.
+A union's member hardship fund, run the way that union chooses. Everything
+below is a setting on the fund (**Union > Hardship Fund > Fund Settings**),
+not a requirement.
 
-## Setup
+## Who runs it
 
-Before marking any request paid, set both accounts in **Settings >
-Hardship Fund**: the disbursement (expense) account and the payable/cash
-account. Nothing is created automatically - pick whatever your own books
-already use.
+- **The union itself**: the fund is part of the union's own books.
+- **A separate organization**: create a company for it in Odoo (its own bank
+  account and chart of accounts) and choose it under *Books*. The balance only
+  counts that company's entries, and payments post there. Committee members
+  don't need access to the company.
+- **501(c)(3)** turns on the complete case record: address, amount, purpose,
+  how the need was checked, why they were chosen, and any relationship to the
+  fund's people (Rev. Rul. 56-304). It isn't legal advice, and doesn't make a
+  fund a charity.
 
-## How contributions get in
+Donations, donor receipts and charity reports come from
+[nonprofit-addons](https://github.com/LadyHwesta/nonprofit-addons), installed
+alongside if the union wants them.
 
-This module doesn't add a "record a contribution" screen. Contributions
-(dues-funded, fundraised, whatever) are entered the normal way, through
-Accounting's own journal entries, tagged **100%** to the *Hardship
-Fund* analytic account (Configuration or Accounting > Analytic Accounts).
-Nothing new to learn for whoever already keeps the union's books.
+## The committee
 
-## Requests
+**Union > Hardship Fund > Committee**: each member has a role, a term and the
+date they signed the confidentiality and conflict of interest agreement.
+**Give Access** (administrators) adds the *Committee* right to their login, or
+makes a login on the same contact. It opens hardship requests only, never
+grievances, Weingarten meetings or direct actions. When the term ends or the
+member is archived, the right is removed, and a login made just for the
+committee is archived.
 
-`union.hardship_request`: a member's amount/reason, reviewing steward(s),
-and a submitted -> under_review -> approved/denied -> paid flow. Approving
-defaults `amount_approved` to `amount_requested` (override it for a
-partial grant). **Mark Paid** posts a real `account.move` - debiting the
-disbursement account (tagged 100% to the fund's analytic account) and
-crediting the payable/cash account - so the fund's balance actually moves.
-The request form shows the fund's **current balance live** (not stored,
-always current) so a steward can see what's actually available before
-approving an amount.
+Rights: *Committee*, and *Fund Manager* (the committee list and settings).
+Stewards can enter a request and see its status, not other people's requests
+or the committee's discussion.
+
+## A request
+
+Submitted, Under Review, Approved or Denied, Paid; or Withdrawn. The status
+only moves by the buttons.
+
+- **Votes**: the fund's number of matching votes decides. Each voter confirms
+  they have no conflict of interest. Changing the amount restarts the vote.
+- **Recusal**: by the member, by a fund manager, or by itself for someone's own
+  request (and, if chosen, for their own facility). A record rule then hides
+  the request, its votes and its messages from them, whatever other rights
+  they have.
+- **Limits**: per request, per person in 12 months, and what the fund has left
+  after approved requests.
+- **Payment**: by the treasurer, or a committee member with accounting rights,
+  who didn't vote. It posts a journal entry and sends no money.
+- **Case Record**: a PDF with the votes and recusals, from the Print menu.
+
+Decided requests can't be changed or deleted.
+
+## Contributions
+
+Entered in Accounting as journal entries or matched bank lines, with the
+income line tagged **100%** to the *Hardship Fund* analytic account.

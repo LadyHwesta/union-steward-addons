@@ -14,4 +14,26 @@
         <field name="code">HSF</field>
         <field name="plan_id" ref="analytic_plan_hardship_fund" />
     </record>
+
+    <!-- The one fund most unions have. Its settings are the union's own. -->
+    <record id="hardship_fund" model="union.hardship_fund">
+        <field name="name">Hardship Fund</field>
+        <field name="company_id" ref="base.main_company" />
+        <field name="analytic_account_id" ref="analytic_account_hardship_fund" />
+    </record>
+    <record id="sequence_hardship_request" model="ir.sequence">
+        <field name="name">Hardship request case number</field>
+        <field name="code">union.hardship_request</field>
+        <field name="prefix">HF/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="cron_end_terms" model="ir.cron">
+        <field name="name">Hardship Fund: end committee terms</field>
+        <field name="model_id" ref="model_union_hardship_committee_member" />
+        <field name="state">code</field>
+        <field name="code">model._cron_end_terms()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
 </odoo>

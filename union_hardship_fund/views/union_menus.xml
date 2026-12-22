@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-    <menuitem id="menu_union_hardship_requests"
+    <menuitem id="menu_union_hardship"
               name="Hardship Fund"
               parent="union_base.menu_union_root"
-              action="union_hardship_request_action"
               sequence="6"
-              groups="union_base.group_union_steward" />
+              groups="union_base.group_union_steward,group_hardship_committee" />
+    <menuitem id="menu_union_hardship_requests" name="Requests"
+              parent="menu_union_hardship" action="union_hardship_request_action"
+              sequence="1"
+              groups="union_base.group_union_steward,group_hardship_committee" />
+    <menuitem id="menu_union_hardship_committee" name="Committee"
+              parent="menu_union_hardship" action="union_hardship_committee_member_action"
+              sequence="2" groups="group_hardship_committee" />
+    <menuitem id="menu_union_hardship_fund" name="Fund Settings"
+              parent="menu_union_hardship" action="union_hardship_fund_action"
+              sequence="3" groups="group_hardship_manager" />
 </odoo>

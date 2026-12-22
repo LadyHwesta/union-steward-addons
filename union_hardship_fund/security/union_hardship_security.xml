@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="privilege_hardship" model="res.groups.privilege">
+        <field name="name">Hardship Fund</field>
+        <field name="category_id" ref="union_base.module_category_union" />
+        <field name="sequence">20</field>
+    </record>
+    <record id="group_hardship_committee" model="res.groups">
+        <field name="name">Committee</field>
+        <field name="privilege_id" ref="privilege_hardship" />
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]" />
+        <field name="comment">Hardship requests, except ones they're recused
+            from. No access to grievances, Weingarten meetings or direct
+            actions. Given from the Committee list.</field>
+    </record>
+    <record id="group_hardship_manager" model="res.groups">
+        <field name="name">Fund Manager</field>
+        <field name="privilege_id" ref="privilege_hardship" />
+        <field name="implied_ids" eval="[(4, ref('group_hardship_committee'))]" />
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]" />
+        <field name="comment">Also the committee list and the fund's
+            settings.</field>
+    </record>
+
+    <!-- Everyone: a recused person can't open the request, its votes or its
+         discussion, whatever other rights they have. -->
+    <record id="rule_request_recused" model="ir.rule">
+        <field name="name">Hardship request: not when recused</field>
+        <field name="model_id" ref="model_union_hardship_request" />
+        <field name="domain_force">[('recused_user_ids', 'not in', user.ids)]</field>
+    </record>
+    <record id="rule_vote_recused" model="ir.rule">
+        <field name="name">Hardship vote: not when recused</field>
+        <field name="model_id" ref="model_union_hardship_vote" />
+        <field name="domain_force">[('request_id.recused_user_ids', 'not in', user.ids)]</field>
+    </record>
+    <record id="rule_recusal_recused" model="ir.rule">
+        <field name="name">Hardship recusal: not when recused</field>
+        <field name="model_id" ref="model_union_hardship_recusal" />
+        <field name="domain_force">[('request_id.recused_user_ids', 'not in', user.ids)]</field>
+    </record>
+
+    <!-- Stewards: requests they entered, and changes only until review. -->
+    <record id="rule_request_steward_read" model="ir.rule">
+        <field name="name">Hardship request: steward reads their own entries</field>
+        <field name="model_id" ref="model_union_hardship_request" />
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('union_base.group_union_steward'))]" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+    <record id="rule_request_steward_write" model="ir.rule">
+        <field name="name">Hardship request: steward edits until review</field>
+        <field name="model_id" ref="model_union_hardship_request" />
+        <field name="domain_force">[('create_uid', '=', user.id), ('state', '=', 'submitted')]</field>
+        <field name="groups" eval="[(4, ref('union_base.group_union_steward'))]" />
+        <field name="perm_read" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+    <record id="rule_request_committee" model="ir.rule">
+        <field name="name">Hardship request: committee</field>
+        <field name="model_id" ref="model_union_hardship_request" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_hardship_committee'))]" />
+    </record>
+</odoo>

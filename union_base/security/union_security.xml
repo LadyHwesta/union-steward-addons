@@ -16,7 +16,7 @@
         <field name="name">Steward</field>
         <field name="privilege_id" ref="privilege_union" />
         <field name="comment">Full access to Weingarten meetings, grievances,
-            direct actions, and hardship fund requests. Never grant this to
+            direct actions, and the hardship requests they enter. Never grant this to
             a portal or public user - this data can include disciplinary
             and medical-leave details.</field>
     </record>

@@ -87,10 +87,10 @@ COURSE = {
                      "employer was told", "the Stewards list: check nobody's missing a unit or a date."),
                 p("<strong>Extra rights</strong>, only for those who need them:"),
                 ul("<strong>Contact: Creation</strong>, to add and change members.",
-                   "<strong>Email Marketing</strong>, to email the membership.",
-                   "<strong>Accounting</strong>, to pay hardship requests."),
-                warn("The Steward right opens everything", "It shows every grievance, Weingarten meeting and hardship "
-                     "request, and lets them change contracts and procedures. Give it only to stewards."),
+                   "<strong>Email Marketing</strong>, to email the membership."),
+                warn("The Steward right opens every case", "It shows every grievance and Weingarten meeting, and lets "
+                     "them change contracts and procedures. Give it only to stewards. People on the hardship fund's "
+                     "committee get their own access, from " + path("Union", "Hardship Fund", "Committee") + "."),
             ]),
             ("When a steward steps down", [
                 steps("Change the <strong>Handling Steward</strong> on their open grievances, and the steward on their "
@@ -101,8 +101,8 @@ COURSE = {
                 p("Do the first step the same day. Reminders keep going to them until you do."),
                 tip("Training new stewards", "New stewards are enrolled in <em>Steward Essentials</em>, <em>Handling "
                     "Grievances</em> and <em>Organizing and Outreach</em> as soon as they get the Steward right, if "
-                    "those courses are installed. You invite people to this course and the hardship fund one "
-                    "yourself."),
+                    "those courses are installed. The hardship fund's committee gets its own course. You "
+                    "invite people to this one yourself."),
             ]),
         ]),
     ],
@@ -114,7 +114,7 @@ COURSE = {
         ("A step has 0 for Days to Act. What do stewards get?",
          ["A reminder the same day", "A warning on the grievance", "No deadline and no reminder"], 2),
         ("What can someone with the Steward right see?",
-         ["Only their own cases", "Every grievance, Weingarten meeting and hardship request",
+         ["Only their own cases", "Every grievance and Weingarten meeting",
           "Only cases in their own unit"], 1),
     ],
 }

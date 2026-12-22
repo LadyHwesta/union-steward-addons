@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="union_hardship_fund_view_form" model="ir.ui.view">
+        <field name="name">union.hardship_fund.form</field>
+        <field name="model">union.hardship_fund</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <div class="oe_stat_button"><field name="balance" widget="statinfo" string="Balance" /></div>
+                        <div class="oe_stat_button"><field name="committed" widget="statinfo" string="To Pay" /></div>
+                        <div class="oe_stat_button"><field name="available" widget="statinfo" string="Available" /></div>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" /></h1></div>
+                    <field name="active" invisible="1" />
+                    <field name="currency_id" invisible="1" />
+                    <group>
+                        <group string="Who Runs It">
+                            <field name="organization_type" widget="radio" />
+                            <field name="is_501c3" />
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}" />
+                        </group>
+                        <group string="Decisions">
+                            <field name="approvals_required" />
+                            <field name="separate_payer" />
+                            <field name="recuse_same_facility" />
+                            <field name="require_agreement" />
+                            <field name="require_case_record" />
+                        </group>
+                        <group string="Limits">
+                            <field name="max_per_request" />
+                            <field name="max_per_year" />
+                            <field name="allow_overspend" />
+                        </group>
+                        <group string="Accounting" groups="account.group_account_invoice">
+                            <field name="disbursement_account_id" options="{'no_create': True}" />
+                            <field name="payment_account_id" options="{'no_create': True}" />
+                            <field name="journal_id" options="{'no_create': True}" />
+                            <field name="analytic_account_id" options="{'no_create': True}" groups="analytic.group_analytic_accounting" />
+                        </group>
+                    </group>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+    <record id="union_hardship_fund_view_list" model="ir.ui.view">
+        <field name="name">union.hardship_fund.list</field>
+        <field name="model">union.hardship_fund</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="organization_type" />
+                <field name="is_501c3" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="balance" />
+                <field name="available" />
+            </list>
+        </field>
+    </record>
+    <record id="union_hardship_fund_action" model="ir.actions.act_window">
+        <field name="name">Fund Settings</field>
+        <field name="res_model">union.hardship_fund</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="union_hardship_committee_member_view_form" model="ir.ui.view">
+        <field name="name">union.hardship_committee_member.form</field>
+        <field name="model">union.hardship_committee_member</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_give_access" type="object" string="Give Access"
+                            class="btn-primary" groups="base.group_erp_manager"
+                            confirm="They'll be able to open hardship requests. If they have no login yet, one is made and an invitation is emailed to them."
+                            invisible="not id or can_open_requests or not active" />
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Left" bg_color="text-bg-secondary" invisible="active" />
+                    <div class="oe_title"><h1><field name="partner_id" placeholder="Name" /></h1></div>
+                    <field name="active" invisible="1" />
+                    <group>
+                        <group>
+                            <field name="fund_id" options="{'no_create': True, 'no_open': True}" />
+                            <field name="role" />
+                            <field name="can_vote" />
+                            <field name="facility_id" />
+                            <field name="email" widget="email" />
+                        </group>
+                        <group>
+                            <field name="date_start" />
+                            <field name="date_end" />
+                            <field name="agreement_date" />
+                            <field name="is_current" />
+                            <field name="can_open_requests" />
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes..." />
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+    <record id="union_hardship_committee_member_view_list" model="ir.ui.view">
+        <field name="name">union.hardship_committee_member.list</field>
+        <field name="model">union.hardship_committee_member</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not is_current">
+                <field name="partner_id" />
+                <field name="role" />
+                <field name="facility_id" />
+                <field name="can_vote" />
+                <field name="date_start" />
+                <field name="date_end" />
+                <field name="agreement_date" />
+                <field name="is_current" />
+                <field name="can_open_requests" />
+            </list>
+        </field>
+    </record>
+    <record id="union_hardship_committee_member_view_search" model="ir.ui.view">
+        <field name="name">union.hardship_committee_member.search</field>
+        <field name="model">union.hardship_committee_member</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id" />
+                <filter string="Agreement Not Signed" name="unsigned" domain="[('agreement_date', '=', False)]" />
+                <filter string="Former Members" name="former" domain="[('active', '=', False)]" />
+                <group>
+                    <filter string="Role" name="group_role" context="{'group_by': 'role'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="union_hardship_committee_member_action" model="ir.actions.act_window">
+        <field name="name">Committee</field>
+        <field name="res_model">union.hardship_committee_member</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the first committee member</p>
+            <p>Enter their role, their term and the date they signed the
+               confidentiality and conflict of interest agreement. Then Give
+               Access lets them open hardship requests, and nothing else in
+               the union's files.</p>
+        </field>
+    </record>
+</odoo>

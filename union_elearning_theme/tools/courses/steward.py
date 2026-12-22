@@ -17,7 +17,8 @@ COURSE = {
                    "<strong>Weingarten meetings</strong> and <strong>Direct actions</strong>: what's coming up for you.",
                    "<strong>Grievances</strong>: the open ones you handle, nearest deadline first. Overdue ones say "
                    "<em>Was due</em>.",
-                   "<strong>Outreach</strong>: people you've agreed to contact, with replies at the top."),
+                   "<strong>Outreach</strong>: people you've agreed to contact, with replies at the top.",
+                   "<strong>Courses to take</strong>: courses you haven't finished, with any due date."),
                 shot(M, "my_day.png", "My Day for a steward, with the union activity graph across the top, coming "
                      "meetings on the left and grievances with their deadlines on the right",
                      "a steward's day: click any item to open it."),

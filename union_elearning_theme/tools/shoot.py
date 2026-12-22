@@ -44,7 +44,8 @@ def main():
         browser = p.chromium.launch()
         dana, admin = login(browser, "dana"), login(browser, "admin")
 
-        def shot(name, course, page, url, tab=None, click=None, clip=None, height=800, wait=".o_form_view, .o_list_view"):
+        def shot(name, course, page, url, tab=None, click=None, clip=None, height=800, wait=".o_form_view, .o_list_view",
+                 dialog=False):
             if ONLY and name not in ONLY:
                 return
             try:
@@ -57,7 +58,7 @@ def main():
                     page.click(click)
                     page.mouse.move(2, 400)  # off the button, so no tooltip shows
                 page.wait_for_timeout(1200)
-                if page.query_selector(".o_error_dialog, .modal-content"):
+                if page.query_selector(".o_error_dialog" if dialog else ".o_error_dialog, .modal-content"):
                     raise RuntimeError(page.inner_text(".modal-content")[:200])
                 target = ROOT / f"union_elearning_{course}" / "static" / "img" / f"{name}.png"
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -82,7 +83,7 @@ def main():
         petition = rec("union.direct_action", ("action_type", "=", "petition"))
         hardship = f"{A}union_hardship_fund.union_hardship_request_action/"
 
-        shot("my_day", "steward", dana, f"{A}my_day.action_my_day", wait=".o_my_day, .o_action_manager .card", height=1180)
+        shot("my_day", "steward", dana, f"{A}my_day.action_my_day", wait=".o_my_day, .o_action_manager .card", height=1880)
         shot("member", "steward", dana, f"{A}{partner}{marcus}", tab="Membership", height=1500,
              clip=".o_notebook")
         shot("hierarchy", "steward", dana, f"{A}union_base.employer_contact_action",
@@ -99,12 +100,17 @@ def main():
              tab="Outreach", height=860)
         shot("outreach_board", "organizing", dana, f"{A}union_direct_action.union_outreach_action",
              click=".o_switch_view.o_kanban", height=460)
-        shot("request", "hardship_fund", dana,
-             f"{hardship}{rec('union.hardship_request', ('state', '=', 'under_review'))}", height=560)
+        review = rec("union.hardship_request", ("state", "=", "under_review"))
+        shot("request", "hardship_fund", dana, f"{hardship}{review}", height=720)
+        shot("case", "hardship_fund", dana, f"{hardship}{review}", height=900, clip=".o_notebook")
+        shot("vote", "hardship_fund", dana, f"{hardship}{review}", height=640,
+             click="button[name=action_open_vote]:has-text('Approve')", dialog=True)
         shot("paid", "hardship_fund", admin,
-             f"{hardship}{rec('union.hardship_request', ('state', '=', 'paid'))}", height=560)
-        shot("settings", "hardship_fund", admin, "/odoo/settings#union_hardship_fund",
-             wait=".settings", click=".settings_tab .tab[data-key='union_hardship_fund']", height=420)
+             f"{hardship}{rec('union.hardship_request', ('state', '=', 'paid'))}", tab="Payment", height=640)
+        shot("committee", "hardship_fund", dana, f"{A}union_hardship_fund.union_hardship_committee_member_action",
+             height=340)
+        shot("settings", "hardship_fund", admin,
+             f"{A}union_hardship_fund.union_hardship_fund_action/{record(admin, 'union.hardship_fund')}", height=760)
         shot("contract", "setup", dana,
              f"{A}union_base.union_contract_action/{rec('union.contract')}", height=520)
         shot("procedure", "setup", dana, f"{A}union_grievance.union_grievance_track_action/"

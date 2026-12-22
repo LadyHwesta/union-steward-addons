@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
 {
     "name": "eLearning: Running the Hardship Fund",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Website/eLearning",
-    "summary": "Requests, decisions, payments and the fund's balance",
+    "summary": "For the committee: requests, votes, recusal, payments and the fund's settings",
     "description": """
 eLearning: Running the Hardship Fund
 ====================================
 
-A short course for whoever runs the hardship fund: requests, decisions, payments,
-contributions and first-time setup.
-People are invited to it: nobody is enrolled by itself. Install this module and the course appears in
+A short course for the hardship fund's committee: requests, case records, votes,
+recusal, payments, contributions, and setting up the fund and its committee.
+Committee members are enrolled when they're given access. Install this module and the course appears in
 eLearning, already built.
 """,
     "author": "Tiesa",

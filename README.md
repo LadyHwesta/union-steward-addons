@@ -28,8 +28,9 @@ you set up per contract, or install as a contract pack.
 - [`union_direct_action/`](union_direct_action/) - lightweight tracking for
   informational pickets, rallies, petitions, button days, and similar
   organizing activity.
-- [`union_hardship_fund/`](union_hardship_fund/) - member hardship-fund
-  requests with a real, GL-backed running balance.
+- [`union_hardship_fund/`](union_hardship_fund/) - a member hardship fund with
+  its own committee: votes, recusal, case records, limits, and real books,
+  run by the union or by a separate organization (501(c)(3) or not).
 - [`union_mailing/`](union_mailing/) - Email Marketing for the membership:
   an All Members list and one list per bargaining unit, kept up to date as
   members join, move between units or facilities, and leave.
@@ -55,11 +56,12 @@ eLearning courses that teach the suite, each its own module:
 - [`union_elearning_organizing/`](union_elearning_organizing/) - Organizing
   and Outreach: direct actions, shared outreach lists, member emails.
 - [`union_elearning_hardship_fund/`](union_elearning_hardship_fund/) - Running
-  the Hardship Fund: requests, decisions and payments.
+  the Hardship Fund, for its committee: votes, recusal, payments, settings.
 - [`union_elearning_setup/`](union_elearning_setup/) - Setting Up Your Local,
   for officers: contracts, procedures, members and stewards.
 
-Stewards are enrolled in the first three; the other two are by invitation.
+Stewards are enrolled in the first three, and the fund's committee in the
+hardship fund one. The setup course is by invitation.
 [`union_elearning_theme/`](union_elearning_theme/) holds their shared look
 and the tools that build the lessons and take the screenshots.
 

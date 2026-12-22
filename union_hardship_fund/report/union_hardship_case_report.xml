@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="action_report_case" model="ir.actions.report">
+        <field name="name">Case Record</field>
+        <field name="model">union.hardship_request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">union_hardship_fund.report_case</field>
+        <field name="report_file">union_hardship_fund.report_case</field>
+        <field name="print_report_name">'Case Record %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_union_hardship_request" />
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('group_hardship_committee'))]" />
+    </record>
+    <template id="report_case">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Case Record <span t-field="o.name" /></h2>
+                        <p><span t-field="o.fund_id.name" />. Confidential.</p>
+                        <table class="table table-sm">
+                            <tr><th style="width: 35%">Recipient</th><td><span t-field="o.partner_id.name" /></td></tr>
+                            <tr><th>Address</th><td><span t-if="o.recipient_address" t-field="o.recipient_address" />
+                                <span t-else="" t-field="o.partner_id.contact_address" /></td></tr>
+                            <tr><th>Facility</th><td><span t-field="o.facility_id.name" /></td></tr>
+                            <tr><th>Date requested</th><td><span t-field="o.date_requested" /></td></tr>
+                            <tr><th>Amount requested</th><td><span t-field="o.amount_requested" /></td></tr>
+                            <tr><th>Purpose</th><td><span t-field="o.need_category" /><br /><span t-field="o.reason" /></td></tr>
+                            <tr><th>How the need was checked</th><td><span t-field="o.verification" /></td></tr>
+                            <tr><th>Why they were chosen</th><td><span t-field="o.selection_basis" /></td></tr>
+                            <tr><th>Relationship to members, officers, directors or major donors</th>
+                                <td><span t-field="o.relationship" /> <span t-field="o.relationship_details" /></td></tr>
+                            <tr><th>Outcome</th><td><span t-field="o.state" /> <span t-field="o.decision_date" />
+                                <t t-if="o.denial_reason"><br /><span t-field="o.denial_reason" /></t></td></tr>
+                            <tr t-if="o.state in ('approved', 'paid')"><th>Amount approved</th><td><span t-field="o.amount_approved" /></td></tr>
+                            <tr t-if="o.state == 'paid'"><th>Paid</th><td><span t-field="o.paid_date" />
+                                <span t-field="o.payment_reference" />, recorded by <span t-field="o.paid_by_id.name" /></td></tr>
+                        </table>
+                        <h4>Votes</h4>
+                        <table class="table table-sm">
+                            <thead><tr><th>Committee member</th><th>Vote</th><th>Confirmed no conflict</th><th>Comment</th></tr></thead>
+                            <tbody><tr t-foreach="o.vote_ids" t-as="vote">
+                                <td><span t-field="vote.user_id.name" /></td><td><span t-field="vote.decision" /></td>
+                                <td><t t-if="vote.no_conflict">Yes</t></td><td><span t-field="vote.comment" /></td></tr></tbody>
+                        </table>
+                        <t t-if="o.recusal_ids">
+                            <h4>Recused from discussion and vote</h4>
+                            <table class="table table-sm">
+                                <tr t-foreach="o.recusal_ids" t-as="recusal">
+                                    <td><span t-field="recusal.user_id.name" /></td><td><span t-field="recusal.reason" /></td></tr>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

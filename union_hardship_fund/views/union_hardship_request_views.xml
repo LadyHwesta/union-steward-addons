@@ -7,46 +7,148 @@
             <form>
                 <header>
                     <button name="action_review" type="object"
-                            string="Start Review"
-                            invisible="state != 'submitted'" />
-                    <button name="action_approve" type="object"
-                            string="Approve" class="btn-primary"
-                            invisible="state not in ('submitted', 'under_review')" />
-                    <button name="action_deny" type="object"
-                            string="Deny"
-                            invisible="state not in ('submitted', 'under_review')" />
+                            string="Start Review" class="btn-primary"
+                            groups="union_hardship_fund.group_hardship_committee"
+                            invisible="not id or state != 'submitted'" />
+                    <button name="action_open_vote" type="object"
+                            string="Vote to Approve" class="btn-primary"
+                            context="{'decision': 'approve'}"
+                            groups="union_hardship_fund.group_hardship_committee"
+                            invisible="not my_vote_open" />
+                    <button name="action_open_vote" type="object"
+                            string="Vote to Deny"
+                            context="{'decision': 'deny'}"
+                            groups="union_hardship_fund.group_hardship_committee"
+                            invisible="not my_vote_open" />
                     <button name="action_mark_paid" type="object"
                             string="Mark Paid" class="btn-primary"
+                            groups="union_hardship_fund.group_hardship_committee"
+                            confirm="This records the payment in the fund's books. It doesn't send any money. Has the member been paid?"
                             invisible="state != 'approved'" />
+                    <button name="action_open_recuse" type="object"
+                            string="Recuse"
+                            groups="union_hardship_fund.group_hardship_committee"
+                            invisible="not id or state not in ('submitted', 'under_review')" />
+                    <button name="action_withdraw" type="object"
+                            string="Withdraw"
+                            confirm="Withdraw this request?"
+                            invisible="not id or state not in ('submitted', 'under_review', 'approved')" />
                     <field name="state" widget="statusbar"
                            statusbar_visible="submitted,under_review,approved,paid" />
                 </header>
                 <sheet>
+                    <div class="alert alert-warning" role="alert"
+                         groups="union_hardship_fund.group_hardship_committee"
+                         invisible="not short_of_voters">
+                        Too few committee members can vote on this request to
+                        decide it. Add someone to the committee, or change the
+                        votes needed in Fund Settings.
+                    </div>
                     <div class="oe_button_box" name="button_box">
-                        <div class="oe_stat_button">
-                            <field name="fund_balance" widget="statinfo"
-                                   string="Current Fund Balance" />
+                        <div class="oe_stat_button"
+                             groups="union_hardship_fund.group_hardship_committee">
+                            <field name="fund_available" widget="statinfo"
+                                   string="Available" />
                         </div>
                     </div>
                     <div class="oe_title">
-                        <h1><field name="partner_id" placeholder="Member" /></h1>
+                        <span class="text-muted"><field name="name" /></span>
+                        <h1><field name="partner_id" placeholder="Member"
+                                   readonly="state != 'submitted'" /></h1>
                     </div>
+                    <field name="my_vote_open" invisible="1" />
+                    <field name="currency_id" invisible="1" />
                     <group>
                         <group>
-                            <field name="date_requested" />
-                            <field name="amount_requested" />
-                            <field name="amount_approved" />
+                            <field name="fund_id" options="{'no_create': True, 'no_open': True}"
+                                   readonly="state != 'submitted'" />
+                            <field name="facility_id" />
+                            <field name="date_requested"
+                                   readonly="state not in ('submitted', 'under_review')" />
+                            <field name="need_category"
+                                   readonly="state not in ('submitted', 'under_review')" />
                         </group>
                         <group>
-                            <field name="reviewer_ids" widget="many2many_tags" />
-                            <field name="disbursement_move_id" readonly="1" />
+                            <field name="amount_requested"
+                                   readonly="state not in ('submitted', 'under_review')" />
+                            <field name="amount_approved" string="Amount to Approve"
+                                   invisible="state not in ('submitted', 'under_review')"
+                                   groups="union_hardship_fund.group_hardship_committee" />
+                            <field name="amount_approved"
+                                   invisible="state not in ('approved', 'paid')" readonly="1" />
+                            <field name="vote_summary" invisible="state == 'submitted'" />
+                            <field name="decision_date" invisible="not decision_date" />
                         </group>
                     </group>
-                    <field name="reason" placeholder="Reason for the request..." />
-                    <field name="denial_reason"
-                           invisible="state != 'denied'"
-                           placeholder="Reason for denial..." />
-                    <field name="notes" placeholder="Notes..." />
+                    <label for="reason" />
+                    <field name="reason"
+                           placeholder="What happened, in a sentence or two. Leave out diagnoses."
+                           readonly="state not in ('submitted', 'under_review')" />
+                    <notebook>
+                        <page string="Case Record" name="case"
+                              groups="union_hardship_fund.group_hardship_committee">
+                            <div class="alert alert-info" role="alert"
+                                 invisible="not case_missing or state not in ('submitted', 'under_review')">
+                                Still needed: <field name="case_missing" class="d-inline" />.
+                            </div>
+                            <group>
+                                <field name="verification"
+                                       placeholder="Such as: saw the lease and the past-due notice."
+                                       readonly="state not in ('submitted', 'under_review')" />
+                                <field name="selection_basis"
+                                       placeholder="Such as: unexpected loss of housing, section 3 of our criteria."
+                                       readonly="state not in ('submitted', 'under_review')" />
+                                <field name="relationship"
+                                       readonly="state not in ('submitted', 'under_review')" />
+                                <field name="relationship_details"
+                                       invisible="relationship != 'yes'"
+                                       readonly="state not in ('submitted', 'under_review')" />
+                                <field name="recipient_address" invisible="not recipient_address" />
+                            </group>
+                        </page>
+                        <page string="Votes and Recusals" name="votes"
+                              groups="union_hardship_fund.group_hardship_committee">
+                            <field name="vote_ids" readonly="1">
+                                <list>
+                                    <field name="user_id" />
+                                    <field name="decision" widget="badge"
+                                           decoration-success="decision == 'approve'"
+                                           decoration-danger="decision == 'deny'" />
+                                    <field name="amount" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="no_conflict" />
+                                    <field name="comment" />
+                                    <field name="create_date" string="Date" />
+                                </list>
+                            </field>
+                            <separator string="Recused" />
+                            <field name="recusal_ids" readonly="1">
+                                <list>
+                                    <field name="user_id" />
+                                    <field name="reason" />
+                                    <field name="note" />
+                                    <field name="create_date" string="Date" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Payment" name="payment"
+                              groups="union_hardship_fund.group_hardship_committee"
+                              invisible="state not in ('approved', 'paid')">
+                            <group>
+                                <field name="payment_reference" readonly="state == 'paid'" />
+                                <field name="paid_date" />
+                                <field name="paid_by_id" />
+                                <field name="disbursement_move_id"
+                                       groups="account.group_account_invoice" />
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes"
+                              groups="union_hardship_fund.group_hardship_committee">
+                            <field name="denial_reason" invisible="state != 'denied'"
+                                   placeholder="Reason for denial..." />
+                            <field name="notes" placeholder="Notes..." />
+                        </page>
+                    </notebook>
                 </sheet>
                 <chatter />
             </form>
@@ -58,18 +160,105 @@
         <field name="model">union.hardship_request</field>
         <field name="arch" type="xml">
             <list>
+                <field name="name" />
                 <field name="date_requested" />
                 <field name="partner_id" />
+                <field name="facility_id" optional="show" />
+                <field name="need_category" optional="show" />
+                <field name="currency_id" column_invisible="1" />
                 <field name="amount_requested" />
-                <field name="amount_approved" />
-                <field name="state" widget="badge" />
+                <field name="amount_approved" sum="Approved" />
+                <field name="paid_date" optional="hide" />
+                <field name="state" widget="badge"
+                       decoration-info="state in ('submitted', 'under_review')"
+                       decoration-success="state in ('approved', 'paid')"
+                       decoration-muted="state in ('denied', 'withdrawn')" />
             </list>
+        </field>
+    </record>
+
+    <record id="union_hardship_request_view_search" model="ir.ui.view">
+        <field name="name">union.hardship_request.search</field>
+        <field name="model">union.hardship_request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id" />
+                <field name="name" />
+                <field name="facility_id" />
+                <filter string="Open" name="open"
+                        domain="[('state', 'in', ('submitted', 'under_review', 'approved'))]" />
+                <filter string="Approved, Not Paid" name="to_pay"
+                        domain="[('state', '=', 'approved')]" />
+                <filter string="Paid" name="paid" domain="[('state', '=', 'paid')]" />
+                <separator />
+                <filter string="Date Requested" name="date" date="date_requested" />
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}" />
+                    <filter string="Facility" name="group_facility" context="{'group_by': 'facility_id'}" />
+                    <filter string="Purpose" name="group_need" context="{'group_by': 'need_category'}" />
+                </group>
+            </search>
         </field>
     </record>
 
     <record id="union_hardship_request_action" model="ir.actions.act_window">
         <field name="name">Hardship Fund Requests</field>
+        <field name="path">hardship-requests</field>
         <field name="res_model">union.hardship_request</field>
         <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No open requests</p>
+            <p>Enter one for a member who needs help. Only the fund's
+               committee sees it after that, and you'll be told the outcome.</p>
+        </field>
+    </record>
+
+    <record id="union_hardship_vote_wizard_view_form" model="ir.ui.view">
+        <field name="name">union.hardship_vote_wizard.form</field>
+        <field name="model">union.hardship_vote_wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="request_id" />
+                    <field name="currency_id" invisible="1" />
+                    <field name="amount" invisible="decision == 'deny'" />
+                    <field name="decision" widget="radio" options="{'horizontal': true}" />
+                    <field name="comment" placeholder="Your reasons, for the committee's record" />
+                </group>
+                <div class="o_row">
+                    <field name="no_conflict" class="d-inline-block" />
+                    <label for="no_conflict" class="ms-1" />
+                </div>
+                <p class="text-muted mt-2">If you're related to the member or have another
+                   conflict, cancel and click Recuse instead.</p>
+                <footer>
+                    <button name="action_vote" type="object" string="Vote" class="btn-primary" />
+                    <button string="Cancel" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="union_hardship_recuse_wizard_view_form" model="ir.ui.view">
+        <field name="name">union.hardship_recuse_wizard.form</field>
+        <field name="model">union.hardship_recuse_wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <p>Someone who's recused can't vote on this request, open it or
+                   see its discussion. It can't be undone.</p>
+                <group>
+                    <field name="request_id" invisible="1" />
+                    <field name="allowed_user_ids" invisible="1" />
+                    <field name="user_id" options="{'no_create': True, 'no_open': True}" />
+                    <field name="reason" />
+                    <field name="note" />
+                </group>
+                <footer>
+                    <button name="action_recuse" type="object" string="Recuse" class="btn-primary" />
+                    <button string="Cancel" special="cancel" />
+                </footer>
+            </form>
+        </field>
     </record>
 </odoo>

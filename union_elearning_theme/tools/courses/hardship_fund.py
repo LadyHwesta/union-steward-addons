@@ -1,95 +1,166 @@
-from build_course_data import flow, note, p, path, shot, steps, tip, ul, warn
+from build_course_data import flow, note, p, path, shot, steps, table, tip, ul, warn
 
 M = "union_elearning_hardship_fund"
 
 COURSE = {
     "module": M, "xmlid": "channel_hardship_fund", "name": "Running the Hardship Fund",
-    "description": "Take a member's request from first contact to payment, fairly and privately, with books that always "
-                   "show what's left.",
-    "groups": [],
+    "description": "For the fund's committee: take a request from first contact to payment, fairly and privately, with a "
+                   "record that stands up and books that always show what's left.",
+    "groups": ["union_hardship_fund.group_hardship_committee"],
     "sections": [
         ("Requests", [
-            ("Taking a request", [
-                p("Someone asking for help is often having one of the worst weeks of their life. Quick, kind and private "
-                  "matters as much as accurate."),
-                steps("Open " + path("Union", "Hardship Fund") + " and click <strong>New</strong>.",
-                      "Choose the <strong>Member</strong> and enter the <strong>Amount Requested</strong>.",
-                      "Write the reason in a sentence or two: enough to decide on, and no more.",
-                      "Add the <strong>Reviewing Steward(s)</strong>. Two people is safer than one.",
-                      "Click <strong>Start Review</strong> once someone is looking at it."),
-                shot(M, "request.png", "A hardship request under review, with the fund's current balance at the top, the "
-                     "amount requested and the reviewing stewards", "the fund's balance is right there while you decide."),
-                warn("Who can see this", "Every steward can open hardship requests, not only the reviewers. Leave out "
-                     "diagnoses and family details. If you had to see a document, note that you saw it instead of "
-                     "attaching it."),
+            ("Who does what", [
+                p("The fund has its own committee. Being on it opens hardship requests, and nothing else in the union's "
+                  "files."),
+                flow(("fa-inbox", "Submitted"), ("fa-search", "Under Review"), ("fa-check", "Approved"),
+                     ("fa-money", "Paid")),
+                table(("Who", "What they do"),
+                      ("Any steward", "Enters a request for a member, and hears the outcome. They can't see other "
+                       "requests, or the committee's discussion."),
+                      ("Chair, reviewers and secretary", "Review requests and vote."),
+                      ("Treasurer", "Pays approved requests and records it. Has no vote unless your union gives them "
+                       "one.")),
+                p("Two matching votes decide a request, unless your fund is set up differently."),
+                warn("Keep it in the committee", "Someone asking for help is often having one of the worst weeks of "
+                     "their life. Don't discuss a request outside the committee, even with another steward."),
             ]),
-            ("Deciding", [
-                p("Use the rules your union has written down, the same way for everyone. If there aren't any yet, agree "
-                  "them before the next request: who qualifies, the most you'll give, and how often."),
-                ul("Check <strong>Current Fund Balance</strong> at the top of the request.",
-                   "To give less than was asked, type the <strong>Amount Approved</strong> first. Left empty, the full "
-                   "amount is used.",
-                   "Click <strong>Approve</strong> or <strong>Deny</strong>. If you deny it, fill in the "
-                   "<strong>Denial Reason</strong>."),
-                warn("The balance won't stop you", "You can approve and pay more than the fund holds, and approved "
-                     "requests that aren't paid yet aren't taken off the balance. Add those up yourself first."),
-                note("Requests from a friend, a relative or yourself", "Hand them to another steward. The system doesn't "
-                     "stop you from approving your own request, so your union's rules have to."),
-                p("Then tell the member yourself. If the answer is no, say why and mention any other help you know of."),
+            ("Entering a request", [
+                steps("Open " + path("Union", "Hardship Fund", "Requests") + " and click <strong>New</strong>.",
+                      "Choose the <strong>Member</strong>, and the <strong>Purpose</strong> it's for.",
+                      "Enter the <strong>Amount Requested</strong>.",
+                      "Write the <strong>Reason</strong> in a sentence or two: enough to decide on, and no more."),
+                p("The chair gets a to-do to start the review."),
+                warn("No diagnoses", "Write <em>unpaid medical leave</em>, not the illness. If you had to see a private "
+                     "document, note that you saw it instead of attaching it."),
+            ]),
+        ]),
+        ("Deciding", [
+            ("Reviewing, and the case record", [
+                p("Click <strong>Start Review</strong>. Everyone who can vote gets a to-do. From here on, the steward who "
+                  "entered the request can see its status but not the discussion."),
+                shot(M, "request.png", "A hardship request under review, with buttons to vote, recuse and withdraw, and "
+                     "the amount the fund has available", "what's available already leaves out approved requests that "
+                     "aren't paid yet."),
+                p("Fill in the <strong>Case Record</strong> tab as you go:"),
+                ul("<strong>How the Need Was Checked</strong>: what you saw or confirmed.",
+                   "<strong>Why They Were Chosen</strong>: which of your written criteria they meet.",
+                   "<strong>Relationship to the Fund's People</strong>: whether the member is related to anyone who "
+                   "runs or pays for the fund."),
+                shot(M, "case.png", "The Case Record tab with how the need was checked, why the member was chosen and "
+                     "their relationship to the fund's people", "write it so someone could understand it in three "
+                     "years."),
+                note("Why it matters", "The IRS expects a charity to be able to show who it helped, how much, why, how "
+                     "they were chosen, and any relationship to the people behind it. If your fund is a charity, a "
+                     "request can't be approved until this is complete."),
+                p("To give a different amount, change <strong>Amount to Approve</strong>. If anyone has voted, everyone "
+                  "votes again on the new amount."),
+            ]),
+            ("Voting", [
+                steps("Read the request and the case record.",
+                      "Discuss it with <strong>Log note</strong>. Never use Send message for this: it can go outside "
+                      "the committee.",
+                      "Click <strong>Vote to Approve</strong> or <strong>Vote to Deny</strong>.",
+                      "Tick that you have no conflict of interest, add your reasons, and click <strong>Vote</strong>."),
+                shot(M, "vote.png", "The voting window with the amount, the decision, a comment and a box to confirm "
+                     "there's no conflict of interest", "your vote is kept with the case."),
+                p("The request is decided as soon as there are enough matching votes. You can change your vote until "
+                  "then by voting again."),
+                ul("The limits in the fund's settings are checked for you: the most per request, the most per person in "
+                   "12 months, and what the fund has left.",
+                   "The steward who entered the request is told the outcome, not the reasons.",
+                   "Tell the member personally. If the answer is no, say why and mention any other help you know of."),
+            ]),
+            ("When to recuse yourself", [
+                p("Recuse yourself if you're related to the member, close to them, or could gain from the decision. That "
+                  "means staying out of the <strong>discussion</strong> as well as the vote."),
+                steps("Click <strong>Recuse</strong> on the request.",
+                      "Choose the reason and click <strong>Recuse</strong>."),
+                p("The request then disappears from your list. You can't open it, see its messages or vote on it. The "
+                  "case record shows that you were recused, and why."),
+                ul("Your own request is recused for you when its review starts.",
+                   "Your fund may also do this for requests from your own facility.",
+                   "If someone should have recused themselves and hasn't, a fund manager can do it for them."),
+                warn("It can't be undone", "If you aren't sure, ask the chair before you read any further."),
             ]),
         ]),
         ("The money", [
             ("Paying a request", [
-                flow(("fa-inbox", "Submitted"), ("fa-search", "Under Review"), ("fa-check", "Approved"),
-                     ("fa-money", "Paid")),
-                p("<strong>Mark Paid records the payment in your books. It doesn't send any money.</strong> So:"),
-                steps("Pay the member the way your union does: a check or a transfer.",
-                      "Open the approved request and click <strong>Mark Paid</strong>.",
-                      "The <strong>Disbursement Entry</strong> appears, and the fund's balance goes down."),
-                shot(M, "paid.png", "A paid request showing the amount approved, the disbursement entry and the fund's "
-                     "lower balance", "paid, with its entry in the books."),
-                note("Not allowed?", "Approving is open to any steward, but Mark Paid needs accounting rights too. Having "
-                     "one person approve and your treasurer pay is good practice anyway."),
-                p("The entry is dated the day you click, so do it the day you pay."),
+                p("<strong>Mark Paid records the payment in the books. It doesn't send any money.</strong> So, if you're "
+                  "the treasurer:"),
+                steps("Pay the member the way your fund does: a check or a transfer.",
+                      "On the <strong>Payment</strong> tab, enter the <strong>Check or Transfer Number</strong>.",
+                      "Click <strong>Mark Paid</strong>. The payment is added to the books, and the balance goes down."),
+                shot(M, "paid.png", "A paid request with its Payment tab showing the check number, date and who recorded "
+                     "it", "paid, and in the books."),
+                note("You voted on this request?", "Then someone else has to record the payment, unless your fund's "
+                     "settings allow it. Two people for every payment protects the fund, and you."),
+                tip("For the file", "Click the gear, then <strong>Print</strong>, then <strong>Case Record</strong> for "
+                    "a PDF with the votes and recusals on it."),
             ]),
             ("Money coming in", [
-                p("The fund is a tag in your accounts called <em>Hardship Fund</em>. Anything with that tag counts "
-                  "towards the balance. To record a contribution:"),
+                p("The fund is a tag in the accounts called <em>Hardship Fund</em>. Anything with that tag, in the "
+                  "fund's own books, counts towards the balance. To record a contribution:"),
                 steps("In Accounting (it may be called Invoicing), open <strong>Journal Entries</strong> and click "
                       "<strong>New</strong>.",
                       "Add a line for the account the money went into, as a debit.",
                       "Add a line for the income account, as a credit, and set its <strong>Analytic "
                       "Distribution</strong> to <strong>Hardship Fund, 100%</strong>.",
-                      "Click <strong>Post</strong>, then open any request and check that the balance went up."),
+                      "Click <strong>Post</strong>, then check that the balance went up in "
+                      + path("Union", "Hardship Fund", "Fund Settings") + "."),
                 warn("Tag only the income line", "If both lines have the tag they cancel out, and the balance doesn't "
                      "change."),
                 p("If money arrives as a bank statement line, use the same tag when you match it to the income account."),
             ]),
-            ("First-time setup", [
-                p("Mark Paid won't work until two accounts are chosen. It takes an administrator, once:"),
-                steps("Open <strong>Settings</strong> and find <strong>Hardship Fund</strong>.",
-                      "<strong>Hardship Fund Disbursement Account</strong>: the expense account for money given out.",
-                      "<strong>Hardship Fund Payable/Cash Account</strong>: where the payment comes from.",
-                      "Click <strong>Save</strong>."),
-                shot(M, "settings.png", "The Hardship Fund settings with a disbursement account and a payable or cash "
-                     "account chosen", "ask your treasurer which two accounts to use."),
-                warn("If you import bank statements", "Choose <strong>Outstanding Payments</strong> for the second one, "
-                     "not the bank account. The payment is then matched when the statement comes in. With the bank "
-                     "account itself, it would be counted twice."),
-                tip("Try it", "Follow one small real request all the way through, and check the balance before and "
-                    "after."),
+        ]),
+        ("Setting it up", [
+            ("The fund's settings", [
+                p("Every union runs its fund its own way. A fund manager sets yours in "
+                  + path("Union", "Hardship Fund", "Fund Settings") + "."),
+                shot(M, "settings.png", "Fund Settings with who runs the fund, how decisions are made, the limits and "
+                     "the accounts", "match these to your by-laws."),
+                ul("<strong>Run By</strong>: the union itself, or a separate organization. A separate one needs its own "
+                   "company in Odoo, so its money and books stay apart.",
+                   "<strong>501(c)(3) Charity</strong>: only if it is one. It turns on the complete case record.",
+                   "<strong>Decisions</strong>: how many votes, whether a voter can also pay, and who's recused.",
+                   "<strong>Limits</strong>: 0 means no limit.",
+                   "<strong>Assistance Account</strong> and <strong>Paid From</strong>: Mark Paid won't work until both "
+                   "are chosen. You need accounting rights to see them."),
+                warn("If you import bank statements", "Choose <strong>Outstanding Payments</strong> for Paid From, not "
+                     "the bank account. The payment is then matched when the statement comes in. With the bank account "
+                     "itself, it would be counted twice."),
+            ]),
+            ("Building the committee", [
+                p("This works the same for a steward from another facility, or for someone who's never used this "
+                  "system."),
+                steps("Open " + path("Union", "Hardship Fund", "Committee") + " and click <strong>New</strong>.",
+                      "Choose the person, or type their name to add them. Enter their email address and "
+                      "<strong>Facility</strong>.",
+                      "Choose their <strong>Role</strong> and when their term starts and ends.",
+                      "Have them sign your confidentiality and conflict of interest agreement. Enter the date in "
+                      "<strong>Agreement Signed</strong>, and attach the signed copy.",
+                      "Click <strong>Give Access</strong>. If they have no login, they're emailed an invitation to "
+                      "choose a password."),
+                shot(M, "committee.png", "The Committee list with each member's role, facility, term, agreement date and "
+                     "whether they can open requests", "who's on the committee, from where, and until when."),
+                note("No Give Access button?", "Only an administrator can create logins. Ask them to open this page."),
+                warn("Don't give them the Steward right", "It would open your facility's grievances and Weingarten "
+                     "meetings to them. Give Access is all they need."),
+                p("When a term ends, their access ends the next day by itself. If someone leaves early, archive them in "
+                  "the Committee list. A login made only for the committee is closed at the same time."),
             ]),
         ]),
     ],
     "quiz": [
         ("What does Mark Paid do?",
          ["Sends the member the money", "Records the payment in the books", "Emails the member"], 1),
-        ("The fund has $1,000. You approve $800, then another request for $500. What happens?",
-         ["Odoo refuses the second one", "Odoo changes it to $200",
-          "Odoo lets you: you have to add up the approved requests yourself"], 2),
+        ("Your cousin asks the fund for help. What do you do?",
+         ["Join the discussion but don't vote", "Vote, and mention it in your comment",
+          "Click Recuse, and stay out of the discussion and the vote"], 2),
+        ("Someone from another hospital joins the committee. What access do they get?",
+         ["Give Access, from the Committee list", "The Steward right", "An administrator login"], 0),
+        ("One person has voted, and you change the amount to approve. What happens?",
+         ["Their vote counts for the new amount", "Everyone votes again", "The request is denied"], 1),
         ("Which line of a contribution gets the Hardship Fund tag?",
          ["Only the income line", "Only the bank line", "Both lines"], 0),
-        ("Who can open a hardship request?",
-         ["Only the reviewing stewards", "Every steward", "Every member"], 1),
     ],
 }

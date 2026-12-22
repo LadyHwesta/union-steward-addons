@@ -177,8 +177,20 @@ bank = Account.search([('account_type', '=', 'asset_cash')], limit=1) or Account
     {'name': "Union Checking", 'code': "101100", 'account_type': 'asset_cash'})
 income = Account.search([('account_type', '=', 'income')], limit=1) or Account.create(
     {'name': "Dues and Contributions", 'code': "400100", 'account_type': 'income'})
-company.union_hardship_disbursement_account_id = expense
-company.union_hardship_payable_account_id = bank
+hf = env.ref('union_hardship_fund.hardship_fund')
+hf.write({'organization_type': 'separate', 'is_501c3': True, 'require_case_record': True, 'max_per_request': 1000,
+          'max_per_year': 1500, 'disbursement_account_id': expense.id, 'payment_account_id': bank.id})
+# The committee: two of our stewards, one from another hospital, and a treasurer.
+eastside = env['union.facility'].create({'name': "Eastside Medical Center", 'code': "EMC",
+                                         'employer_id': employer.id, 'city': "Cedar Valley"})
+omar = P.create({'name': "Omar Haddad", 'email': "omar@example.org", 'union_facility_id': eastside.id})
+robin = env.ref('base.user_admin').partner_id
+Seat = env['union.hardship_committee_member']
+for who, role in [(dana, 'chair'), (priya, 'reviewer'), (omar, 'reviewer'), (robin, 'treasurer')]:
+    seat = Seat.create({'fund_id': hf.id, 'partner_id': who.id, 'role': role, 'date_start': '2026-01-01',
+                        'date_end': '2027-12-31', 'agreement_date': '2025-12-15'})
+    seat.with_context(no_reset_password=True).action_give_access()
+seats = {s.partner_id: s.user_id for s in Seat.search([])}
 journal = env['account.journal'].search([('type', '=', 'general'), ('company_id', '=', company.id)], limit=1) \
     or env['account.journal'].create({'name': "Miscellaneous", 'code': "MISC", 'type': 'general'})
 fund = env.ref('union_hardship_fund.analytic_account_hardship_fund')
@@ -189,14 +201,35 @@ move = env['account.move'].create({
                 'analytic_distribution': {str(fund.id): 100.0}})]})
 move.action_post()
 R = env['union.hardship_request']
-R.create({'partner_id': ines.id, 'amount_requested': 600, 'reason': "Car repair needed to get to work.",
-          'state': 'under_review', 'reviewer_ids': [(6, 0, (dana | priya).ids)]})
-paid = R.create({'partner_id': theo.id, 'amount_requested': 900, 'amount_approved': 750,
-                 'date_requested': today - timedelta(days=12), 'reason': "Rent after unpaid leave.",
-                 'reviewer_ids': [(6, 0, (dana | priya).ids)]})
-paid.action_approve()
-paid.action_mark_paid()
-R.create({'partner_id': hugo.id, 'amount_requested': 400, 'reason': "Emergency travel for a funeral."})
+(ines | theo | hugo).write({'street': "14 Alder Street", 'city': "Cedar Valley"})
+
+
+def vote(request, *people):
+    for who in people:
+        env['union.hardship_vote_wizard'].with_user(seats[who]).create({
+            'request_id': request.id, 'decision': 'approve', 'no_conflict': True,
+            'comment': "Meets the criteria, and the need is clear."}).action_vote()
+
+
+R.with_user(luis.user_ids).create({'fund_id': hf.id, 'partner_id': hugo.id, 'amount_requested': 400,
+                                   'reason': "Emergency travel for a funeral.", 'need_category': 'funeral'})
+paid = R.with_user(seats[dana]).create({
+    'fund_id': hf.id, 'partner_id': theo.id, 'amount_requested': 900, 'need_category': 'housing',
+    'date_requested': today - timedelta(days=12), 'reason': "Rent after unpaid leave.",
+    'verification': "Saw the lease and the past-due notice.", 'relationship': 'none',
+    'selection_basis': "Risk of losing housing after unplanned loss of pay (criteria, part 2)."})
+paid.action_review()
+paid.amount_approved = 750
+vote(paid, dana, omar)
+paid.with_user(seats[robin]).payment_reference = "Check 1042"
+paid.with_user(seats[robin]).action_mark_paid()
+review = R.with_user(seats[dana]).create({
+    'fund_id': hf.id, 'partner_id': ines.id, 'amount_requested': 600, 'need_category': 'transportation',
+    'reason': "Car repair needed to get to work.", 'verification': "Saw the garage's written estimate.",
+    'selection_basis': "Sudden cost that stops the member getting to work (criteria, part 4).",
+    'relationship': 'none'})
+review.action_review()
+vote(review, priya)
 
 # ---- a member email, not sent ----
 env['mailing.mailing'].create({
@@ -210,4 +243,4 @@ env['mailing.mailing'].create({
 
 env.cr.commit()
 print("Sample local ready:", P.search_count([('union_facility_id', '!=', False)]), "members, fund balance",
-      R.search([], limit=1).fund_balance)
+      hf.balance)
