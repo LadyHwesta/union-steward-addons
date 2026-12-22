@@ -6,7 +6,7 @@ class PaymentProvider(models.Model):
     _inherit = "payment.provider"
 
     def _is_tokenization_required(self, **kwargs):
-        """A monthly contribution needs the card saved. It's in the context
+        """A recurring contribution needs the card saved. It's in the context
         because providers' inline forms don't pass their arguments on."""
-        return bool(self.env.context.get("hardship_monthly")) \
+        return bool(self.env.context.get("hardship_recurring")) \
             or super()._is_tokenization_required(**kwargs)

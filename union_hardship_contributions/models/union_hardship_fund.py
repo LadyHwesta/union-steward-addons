@@ -4,6 +4,8 @@ from odoo.exceptions import ValidationError
 
 from odoo.addons.base.models.res_partner import _tz_get
 
+from .union_hardship_plan import MONTHS
+
 
 class UnionHardshipFund(models.Model):
     _inherit = "union.hardship_fund"
@@ -11,7 +13,7 @@ class UnionHardshipFund(models.Model):
     contributions_open = fields.Boolean(
         string="Take Contributions Online", tracking=True,
         help="Until this is on, only fund managers can open the page, and no "
-             "monthly contribution is charged. A charity usually has to be "
+             "recurring contribution is charged. A charity usually has to be "
              "registered with its state before it asks for money.")
     contribution_account_id = fields.Many2one(
         "account.account", string="Contributions Account", tracking=True,
@@ -32,15 +34,30 @@ class UnionHardshipFund(models.Model):
         string="Contributions Are Tax-Deductible", tracking=True,
         help="Turn this on only once the IRS has recognized the organization "
              "as a 501(c)(3). It changes what the page and receipts say.")
+    contribution_title = fields.Char(
+        string="Page Title", translate=True, required=True,
+        default=lambda self: self.env._("Give to the Hardship Fund"))
     contribution_intro = fields.Html(
-        string="Text on the Page", translate=True,
+        string="Introduction", translate=True,
         default=lambda self: self.env._(
             "<p>Help a coworker through a hard time. Every contribution goes to "
             "the fund, and a committee decides each request privately.</p>"))
+    contribution_note = fields.Html(
+        string="Small Print", translate=True,
+        default=lambda self: self.env._(
+            "<p>Your name and contribution are seen only by the people who manage "
+            "the fund. Your employer isn't told, and nothing comes out of your "
+            "paycheck.</p>"))
+    contribution_thanks = fields.Html(
+        string="Thank-You Text", translate=True,
+        default=lambda self: self.env._(
+            "<p>Your contribution will help someone through a hard time.</p>"),
+        help="Shown after giving, and in the receipt.")
     contribution_url = fields.Char(
         string="Page Address", compute="_compute_contribution_url")
-    monthly_total = fields.Monetary(
-        string="Each Month", compute="_compute_monthly_total",
+    recurring_total = fields.Monetary(
+        string="Recurring per Month", compute="_compute_recurring_total",
+        help="Quarterly and annual contributions are spread over their months.",
         groups="union_hardship_fund.group_hardship_manager")
 
     @api.constrains("contributions_open", "contribution_account_id", "company_id", "timezone")
@@ -82,12 +99,14 @@ class UnionHardshipFund(models.Model):
         for fund in self:
             fund.contribution_url = f"{fund.get_base_url()}/hardship-fund/contribute"
 
-    def _compute_monthly_total(self):
-        totals = dict(self.env["union.hardship_plan"]._read_group(
-            [("fund_id", "in", self.ids), ("state", "=", "active")],
-            ["fund_id"], ["amount:sum"]))
+    def _compute_recurring_total(self):
+        totals = dict.fromkeys(self.ids, 0.0)
+        for fund, frequency, amount in self.env["union.hardship_plan"]._read_group(
+                [("fund_id", "in", self.ids), ("state", "=", "active")],
+                ["fund_id", "frequency"], ["amount:sum"]):
+            totals[fund.id] += amount / MONTHS[frequency]
         for fund in self:
-            fund.monthly_total = totals.get(fund, 0.0)
+            fund.recurring_total = totals.get(fund.id, 0.0)
 
     def _amounts(self):
         self.ensure_one()

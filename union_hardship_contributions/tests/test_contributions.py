@@ -63,9 +63,12 @@ class TestHardshipContributions(AccountPaymentCommon, HttpCase):
         """A plain day means midday in California."""
         return day if ":" in day else f"{day} 20:00:00"
 
-    def _monthly(self, day="2026-01-31", **values):
+    def _recurring(self, day, frequency, **values):
         with freeze_time(self._noon(day)):
-            return self._give(frequency="monthly", **values).plan_id
+            return self._give(frequency=frequency, **values).plan_id
+
+    def _monthly(self, day="2026-01-31", **values):
+        return self._recurring(day, "monthly", **values)
 
     def _charge(self, day, outcome="done"):
         """Run the daily job with a provider that answers `outcome`."""
@@ -142,7 +145,7 @@ class TestHardshipContributions(AccountPaymentCommon, HttpCase):
 
     def test_wrong_link(self):
         _page, contribution = self._form()
-        for path in (f"pay/{contribution.id}/wrong", "monthly/1/wrong", "pay/999999/x"):
+        for path in (f"pay/{contribution.id}/wrong", "recurring/1/wrong", "recurring/1/wrong/card", "pay/999999/x"):
             self.assertEqual(self.url_open(f"/hardship-fund/{path}").status_code, 404, path)
 
     def test_bad_forms(self):
@@ -181,7 +184,7 @@ class TestHardshipContributions(AccountPaymentCommon, HttpCase):
             self.fund.invalidate_recordset(["balance"])
             self.assertEqual((contribution.state, self.fund.balance), (state, balance))
 
-    # ---- monthly ----
+    # ---- recurring ----
 
     def test_monthly_dates_dont_drift(self):
         plan = self._monthly("2026-01-31")
@@ -193,6 +196,50 @@ class TestHardshipContributions(AccountPaymentCommon, HttpCase):
         self.assertEqual(plan.contribution_ids.mapped("state"), ["paid", "paid"])
         self.assertEqual(self.fund.balance, 50.0)
 
+    def test_quarterly_and_yearly(self):
+        quarterly = self._recurring("2025-11-30", "quarterly", email="q@example.org")
+        yearly = self._recurring("2028-02-29", "yearly", email="y@example.org")
+        self.assertEqual(str(quarterly.next_date), "2026-02-28")
+        self.assertEqual(str(yearly.next_date), "2029-02-28")
+        self._charge("2026-02-28")
+        self.assertEqual(str(quarterly.next_date), "2026-05-30")
+        self.assertEqual(quarterly.contribution_ids.mapped("frequency"), ["quarterly"] * 2)
+        self.assertIn("every three months", self._mail(quarterly.contribution_ids[0]).body_html)
+        self.assertEqual(len(yearly.contribution_ids), 1)
+        self.assertAlmostEqual(self.fund.recurring_total, round(25 / 3 + 25 / 12, 2), 2)
+
+    def test_made_up_frequency_is_once(self):
+        self.assertEqual(self._form(frequency="hourly")[1].frequency, "once")
+
+    def test_yearly_payment_is_announced_once(self):
+        yearly = self._recurring("2026-01-31", "yearly")
+        monthly = self._monthly("2027-01-05", email="m@example.org")
+        for day, mails in (("2027-01-09", 0), ("2027-01-10", 1), ("2027-01-11", 1)):
+            with freeze_time(self._noon(day)):
+                self.Plan._cron_remind()
+            self.assertEqual(len(self._mail(yearly)), mails, day)
+        self.assertIn(yearly._manage_url(), self._mail(yearly).body_html)
+        self.assertFalse(self._mail(monthly))
+        self._charge("2027-01-31")
+        with freeze_time("2028-01-15 20:00:00"):
+            self.Plan._cron_remind()
+        self.assertEqual(len(self._mail(yearly)), 2)
+
+    def test_the_union_s_own_words(self):
+        self.fund.write({"contribution_title": "Stand with a coworker",
+                         "contribution_note": "<p>Our small print</p>",
+                         "contribution_thanks": "<p>In solidarity</p>"})
+        page, contribution = self._form()
+        page = self.url_open("/hardship-fund/contribute")
+        self.assertIn("Stand with a coworker", page.text)
+        self.assertIn("Our small print", page.text)
+        self._start_payment(contribution)
+        self._finish(contribution.transaction_ids)
+        thanks = self.url_open(
+            f"/hardship-fund/pay/{contribution.id}/{contribution.access_token}/thanks")
+        self.assertIn("In solidarity", thanks.text)
+        self.assertIn("In solidarity", self._mail(contribution).body_html)
+
     def test_running_twice_charges_once(self):
         plan = self._monthly()
         self._charge("2026-02-28")
@@ -203,7 +250,7 @@ class TestHardshipContributions(AccountPaymentCommon, HttpCase):
         plan = self._monthly()
         self._charge("2026-06-15")
         self.assertEqual(len(plan.contribution_ids), 2)
-        self.assertEqual(str(plan.next_date), "2026-06-30")
+        self.assertEqual(str(plan.next_date), "2026-07-15")
 
     def test_declined_card(self):
         plan = self._monthly()
@@ -259,7 +306,7 @@ class TestHardshipContributions(AccountPaymentCommon, HttpCase):
         self._start_payment(contribution)
         self.assertTrue(contribution.transaction_ids.tokenize)
         self._finish(contribution.transaction_ids, token=False)
-        self.assertEqual((contribution.state, contribution.monthly), ("paid", False))
+        self.assertEqual((contribution.state, contribution.frequency), ("paid", "once"))
         self.assertFalse(contribution.plan_id)
 
     def test_closed_fund_charges_nobody(self):
@@ -270,36 +317,69 @@ class TestHardshipContributions(AccountPaymentCommon, HttpCase):
 
     # ---- the contributor's own page ----
 
-    def _post_monthly(self, plan, **values):
-        url = f"/hardship-fund/monthly/{plan.id}/{plan.access_token}"
+    def _post_recurring(self, plan, **values):
+        url = f"/hardship-fund/recurring/{plan.id}/{plan.access_token}"
         token = self.url_open(url).text.split('name="csrf_token" value="')[1].split('"')[0]
         return self.url_open(url, data={"csrf_token": token, **values})
 
     def test_change_amount_and_stop(self):
         plan = self._monthly()
         self.assertIn(plan._manage_url(), self._mail(plan.contribution_ids).body_html)
-        self._post_monthly(plan, action="amount", amount="1")
+        self._post_recurring(plan, action="amount", amount="1")
         self.assertEqual(plan.amount, 25.0)
-        self._post_monthly(plan, action="amount", amount="40")
+        self._post_recurring(plan, action="amount", amount="40")
         self.assertEqual(plan.amount, 40.0)
         token = plan.token_id
-        page = self._post_monthly(plan, action="stop")
+        page = self._post_recurring(plan, action="stop")
         self.assertIn("No more payments", page.text)
         self.assertEqual((plan.state, token.active), ("stopped", False))
         self._charge("2026-02-28")
         self.assertEqual(len(plan.contribution_ids), 1)
 
-    def test_change_card(self):
-        old = self._monthly()
-        page = self.url_open(
-            f"/hardship-fund/contribute?plan={old.id}&plan_token={old.access_token}")
-        self.assertIn("Change your card", page.text)
-        _page, contribution = self._form(
-            frequency="monthly", plan=old.id, plan_token=old.access_token)
-        self.assertEqual(old.state, "active")  # until the new one is paid
-        self._start_payment(contribution)
-        self._finish(contribution.transaction_ids)
-        self.assertEqual((old.state, contribution.plan_id.state), ("stopped", "active"))
+    def _change_card(self, plan):
+        page = self.url_open(f"/hardship-fund/recurring/{plan.id}/{plan.access_token}/card")
+        self.assertIn("Use a different card", page.text)
+        self.make_jsonrpc_request(
+            f"/hardship-fund/recurring/{plan.id}/{plan.access_token}/card/transaction", {
+                "provider_id": self.provider.id, "payment_method_id": self.payment_method.id,
+                "token_id": None, "amount": None, "flow": "direct",
+                "tokenization_requested": True, "landing_route": "/", "is_validation": True})
+        tx = self.env["payment.transaction"].sudo().search([("hardship_plan_id", "=", plan.id)])
+        self.assertEqual((tx.operation, tx.amount), ("validation", 0.0))
+        self._finish(tx)
+        return page
+
+    def test_change_card_takes_no_payment(self):
+        plan = self._recurring("2026-01-31", "yearly")
+        old, due = plan.token_id, plan.next_date
+        page = self._change_card(plan)
+        self.assertIn("Nothing is taken today", page.text)
+        self.assertNotEqual(plan.token_id, old)
+        self.assertFalse(old.active)
+        self.assertEqual((plan.state, plan.next_date), ("active", due))
+        self.assertEqual(self.fund.balance, 25.0)
+        self._charge("2027-01-31")
+        self.fund.invalidate_recordset(["balance"])
+        self.assertEqual(self.fund.balance, 50.0)
+
+    def test_new_card_restarts_payments(self):
+        plan = self._recurring("2025-01-31", "yearly")
+        for day in ("2026-01-31", "2026-02-03", "2026-02-06"):
+            self._charge(day, "declined")
+        self.assertEqual(plan.state, "paused")
+        with freeze_time("2026-11-10 20:00:00"):
+            self._change_card(plan)
+        self.assertEqual((plan.state, str(plan.next_date)), ("active", "2026-11-10"))
+        self._charge("2026-11-11")
+        self.assertEqual(self.fund.balance, 50.0)
+        # A whole year of giving, not another payment in January
+        self.assertEqual(str(plan.next_date), "2027-11-10")
+
+    def test_card_for_a_stopped_plan(self):
+        plan = self._monthly()
+        plan._stop()
+        page = self.url_open(f"/hardship-fund/recurring/{plan.id}/{plan.access_token}/card")
+        self.assertIn("No more payments", page.text)
 
     # ---- who sees what ----
 
@@ -319,7 +399,7 @@ class TestHardshipContributions(AccountPaymentCommon, HttpCase):
             record.with_user(manager).read(list(shown))
             with self.assertRaises(AccessError):
                 record.with_user(manager).read(["access_token"])
-        self.fund.with_user(manager).read(["monthly_total", "contribution_url"])
+        self.fund.with_user(manager).read(["recurring_total", "contribution_url"])
         plan.with_user(manager).action_stop()
         self.assertEqual(plan.state, "stopped")
 

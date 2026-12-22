@@ -4,7 +4,7 @@
         <t t-call="website.layout">
             <div id="wrap" class="container py-5">
                 <div class="row justify-content-center">
-                    <div class="col-lg-7"><t t-out="0" /></div>
+                    <div class="col-lg-7 o_not_editable"><t t-out="0" /></div>
                 </div>
             </div>
         </t>
@@ -25,38 +25,42 @@
         </t>
     </template>
 
+    <!-- What a union may want to say differently is a field of the fund, and the oe_structure divs take
+         building blocks. The rest isn't editable on purpose: an edited template stops getting updates. -->
     <template id="contribute" name="Hardship Fund: contribute">
-        <t t-call="union_hardship_contributions.page">
-            <t t-set="monthly" t-value="values.get('frequency') == 'monthly'" />
+        <t t-call="website.layout">
+        <div id="wrap">
+        <div class="oe_structure" id="oe_structure_hardship_contribute_top" />
+        <section class="container py-5"><div class="row justify-content-center"><div class="col-lg-7">
+            <t t-set="frequency" t-value="values.get('frequency') or 'once'" />
             <t t-set="chosen" t-value="values.get('chosen')" />
-            <div t-if="not fund.contributions_open" class="alert alert-warning" role="status">
+            <div t-if="not fund.contributions_open" class="alert alert-warning o_not_editable" role="status">
                 Only fund managers can see this page until Take Contributions Online is turned on in Fund Settings.
             </div>
-            <h1><t t-if="plan">Change your card</t><t t-else="">Give to the <t t-out="fund.name" /></t></h1>
-            <p t-if="plan" class="lead">
-                Your first payment with the new card is taken today, then every month from today.
-                Payments on the old card stop once this one goes through.
-            </p>
-            <div t-else="" class="lead" t-field="fund.contribution_intro" />
-            <div t-if="errors" class="alert alert-danger" role="alert">
+            <h1 t-field="fund.contribution_title" />
+            <div class="lead" t-field="fund.contribution_intro" />
+            <div t-if="errors" class="alert alert-danger o_not_editable" role="alert">
                 <div t-foreach="errors" t-as="error" t-out="error" />
             </div>
-            <form method="post" action="/hardship-fund/contribute" class="mt-4">
+            <form method="post" action="/hardship-fund/contribute" class="mt-4 o_not_editable">
                 <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
-                <t t-if="plan">
-                    <input type="hidden" name="plan" t-att-value="plan.id" />
-                    <input type="hidden" name="plan_token" t-att-value="plan.access_token" />
-                    <input type="hidden" name="frequency" value="monthly" />
-                </t>
-                <fieldset t-else="" class="mb-4">
+                <fieldset class="mb-4">
                     <legend class="h5">How often?</legend>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="frequency" id="once" value="once" t-att-checked="not monthly" />
+                        <input class="form-check-input" type="radio" name="frequency" id="once" value="once" t-att-checked="frequency == 'once'" />
                         <label class="form-check-label" for="once">Once</label>
                     </div>
                     <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="frequency" id="monthly" value="monthly" t-att-checked="monthly" />
-                        <label class="form-check-label" for="monthly">Every month</label>
+                        <input class="form-check-input" type="radio" name="frequency" id="monthly" value="monthly" t-att-checked="frequency == 'monthly'" />
+                        <label class="form-check-label" for="monthly">Monthly</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="frequency" id="quarterly" value="quarterly" t-att-checked="frequency == 'quarterly'" />
+                        <label class="form-check-label" for="quarterly">Quarterly</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="frequency" id="yearly" value="yearly" t-att-checked="frequency == 'yearly'" />
+                        <label class="form-check-label" for="yearly">Annually</label>
                     </div>
                 </fieldset>
                 <fieldset class="mb-4">
@@ -91,41 +95,66 @@
                 </div>
                 <button type="submit" class="btn btn-primary btn-lg">Continue to payment</button>
             </form>
-            <p class="text-muted small mt-4">
-                Your name and contribution are seen only by the people who manage the fund. Your employer isn't
-                told, and nothing comes out of your paycheck.
-            </p>
-            <p class="small text-muted">
+            <div class="text-muted small mt-4" t-field="fund.contribution_note" />
+            <p class="small text-muted o_not_editable">
                 <t t-call="union_hardship_contributions.tax_note" />
             </p>
+        </div></div></section>
+        <div class="oe_structure" id="oe_structure_hardship_contribute_bottom" />
+        </div>
         </t>
     </template>
 
     <template id="pay" name="Hardship Fund: pay">
         <t t-call="union_hardship_contributions.page">
             <h1>
-                <t t-out="amount" t-options="{'widget': 'monetary', 'display_currency': currency}" /><t t-if="contribution.monthly"> every month</t>
+                <t t-out="amount" t-options="{'widget': 'monetary', 'display_currency': currency}" />
+                <t t-if="contribution.frequency != 'once'" t-out="contribution._every()" />
             </h1>
-            <p t-if="contribution.monthly">
-                The first payment is taken today, then each month on this day. Every receipt has a link to change the
-                amount or stop. No login needed.
+            <p t-if="contribution.frequency != 'once'">
+                The first payment is taken today, then <t t-out="contribution._every()" />. Every receipt has a link to
+                change the amount or stop. No login needed.
+                <t t-if="contribution.frequency == 'yearly'">We'll email you before each yearly payment.</t>
             </p>
             <p t-else="">One payment, to the <t t-out="fund.name" />.</p>
-            <div t-if="not payment_methods_sudo" class="alert alert-warning" role="alert">
-                There's no way to pay online at the moment. Please tell the people who run the fund.
-            </div>
-            <div t-else="" class="mt-4">
-                <t t-call="payment.form" />
-            </div>
+            <t t-call="union_hardship_contributions.payment_form" />
             <p class="mt-3"><a href="/hardship-fund/contribute">Start over</a></p>
         </t>
     </template>
 
-    <template id="thanks" name="Hardship Fund: thank you">
+    <template id="payment_form" name="Hardship Fund: payment form">
+        <div t-if="not payment_methods_sudo" class="alert alert-warning" role="alert">
+            There's no way to pay online at the moment. Please tell the people who run the fund.
+        </div>
+        <div t-else="" class="mt-4">
+            <t t-call="payment.form" />
+        </div>
+    </template>
+
+    <template id="card" name="Hardship Fund: change card">
         <t t-call="union_hardship_contributions.page">
+            <h1>Use a different card</h1>
+            <p t-if="plan.state == 'paused' or plan.failures">
+                Your new card is saved now, and the payment that didn't go through is taken within a day.
+            </p>
+            <p t-else="">
+                Nothing is taken today. Your next payment is still on
+                <t t-out="plan.next_date" t-options="{'widget': 'date'}" />.
+            </p>
+            <t t-call="union_hardship_contributions.payment_form" />
+            <p class="mt-3"><a t-att-href="page_url">Keep the card I have</a></p>
+        </t>
+    </template>
+
+    <template id="thanks" name="Hardship Fund: thank you">
+        <t t-call="website.layout">
+        <div id="wrap">
+        <section class="container py-5"><div class="row justify-content-center"><div class="col-lg-7">
             <t t-if="contribution.state != 'draft'">
-                <h1>Thank you, <t t-out="contribution.contributor_name" /></h1>
-                <p class="lead">
+                <h1 class="o_not_editable">Thank you, <t t-out="contribution.contributor_name" /></h1>
+                <div class="lead" t-field="fund.contribution_thanks" />
+                <div class="o_not_editable">
+                <p>
                     Your contribution of <t t-out="contribution.amount" t-options="{'widget': 'monetary', 'display_currency': contribution.currency_id}" />
                     was received on <t t-out="contribution.date" t-options="{'widget': 'date'}" />.
                 </p>
@@ -134,26 +163,27 @@
                     The next payment is on <t t-out="plan.next_date" t-options="{'widget': 'date'}" />.
                     The receipt has a link to change the amount or stop.
                 </p>
-                <p t-elif="not plan and contribution.replaces_plan_id" class="alert alert-warning">
-                    Your new card couldn't be saved, so your old monthly contribution is unchanged.
-                </p>
+                </div>
             </t>
-            <t t-elif="waiting">
+            <div t-elif="waiting" class="o_not_editable">
                 <h1>Your payment is being processed</h1>
                 <p class="lead">Some payments take a few days. We'll email a receipt to <t t-out="contribution.email" /> when it arrives.
                     You don't need to pay again.</p>
-            </t>
-            <t t-else="">
+            </div>
+            <div t-else="" class="o_not_editable">
                 <h1>The payment didn't go through</h1>
                 <p class="lead">You haven't been charged.</p>
                 <a class="btn btn-primary" t-att-href="pay_url">Try again</a>
-            </t>
+            </div>
+        </div></div></section>
+        <div class="oe_structure" id="oe_structure_hardship_thanks_bottom" />
+        </div>
         </t>
     </template>
 
-    <template id="monthly" name="Hardship Fund: monthly contribution">
+    <template id="recurring" name="Hardship Fund: recurring contribution">
         <t t-call="union_hardship_contributions.page">
-            <h1>Your monthly contribution</h1>
+            <h1>Your recurring contribution</h1>
             <div t-if="message" class="alert alert-success" role="status" t-out="message" />
             <div t-if="error" class="alert alert-danger" role="alert" t-out="error" />
             <t t-if="plan.state == 'stopped'">
@@ -163,7 +193,7 @@
             <t t-else="">
                 <p class="lead">
                     <t t-out="plan.amount" t-options="{'widget': 'monetary', 'display_currency': plan.currency_id}" />
-                    a month to the <t t-out="fund.name" />.
+                    <t t-out="plan._every()" /> to the <t t-out="fund.name" />.
                     <t t-if="plan.next_date">Next payment: <t t-out="plan.next_date" t-options="{'widget': 'date'}" />.</t>
                 </p>
                 <div t-if="plan.state == 'paused'" class="alert alert-warning" role="alert">
@@ -172,18 +202,21 @@
                 <form method="post" class="mb-4">
                     <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
                     <input type="hidden" name="action" value="amount" />
-                    <label class="form-label" for="amount">Change the monthly amount</label>
+                    <label class="form-label" for="amount">Change the amount</label>
                     <div class="d-flex gap-2">
                         <input class="form-control w-auto" id="amount" name="amount" type="text" inputmode="decimal" size="8"
                                t-att-value="'%.2f' % plan.amount" />
                         <button type="submit" class="btn btn-primary">Save</button>
                     </div>
                 </form>
-                <p><a t-att-href="card_url">Use a different card</a></p>
+                <p>
+                    <t t-if="plan.token_id">Card: <t t-out="plan.token_id.display_name" />.</t>
+                    <a t-att-href="card_url">Use a different card</a>
+                </p>
                 <form method="post">
                     <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
                     <input type="hidden" name="action" value="stop" />
-                    <button type="submit" class="btn btn-outline-danger">Stop my monthly contribution</button>
+                    <button type="submit" class="btn btn-outline-danger">Stop my contribution</button>
                 </form>
             </t>
         </t>

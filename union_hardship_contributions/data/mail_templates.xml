@@ -11,7 +11,8 @@
         <field name="body_html" type="html">
 <div>
     <p>Dear <t t-out="object.contributor_name" />,</p>
-    <p>Thank you. Your contribution will help someone through a hard time.</p>
+    <p>Thank you.</p>
+    <div t-out="object.fund_id.contribution_thanks" />
     <table border="0" cellpadding="4">
         <tr><td>Receipt</td><td><t t-out="object.name" /></td></tr>
         <tr><td>Date received</td><td><t t-out="format_date(object.date)" /></td></tr>
@@ -24,7 +25,7 @@
     </p>
     <p t-else="">Contributions aren't tax-deductible as charitable gifts at this time.</p>
     <p t-if="object.plan_id.state == 'active'">
-        This is a monthly contribution. The next payment is on <t t-out="format_date(object.plan_id.next_date)" />.
+        You give this <t t-out="object.plan_id._every()" />. The next payment is on <t t-out="format_date(object.plan_id.next_date)" />.
         <a t-att-href="object.plan_id._manage_url()">Change the amount, use a different card, or stop</a>.
     </p>
 </div>
@@ -32,16 +33,16 @@
     </record>
 
     <record id="mail_template_failed" model="mail.template">
-        <field name="name">Hardship Fund: monthly payment failed</field>
+        <field name="name">Hardship Fund: recurring payment failed</field>
         <field name="model_id" ref="model_union_hardship_plan" />
-        <field name="subject">Your monthly contribution didn't go through</field>
+        <field name="subject">Your contribution didn't go through</field>
         <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
         <field name="email_to">{{ object.email }}</field>
         <field name="description">Sent when a card is declined</field>
         <field name="body_html" type="html">
 <div>
     <p>Dear <t t-out="object.contributor_name" />,</p>
-    <p>We couldn't take your monthly contribution of <t t-out="format_amount(object.amount, object.currency_id)" />
+    <p>We couldn't take your contribution of <t t-out="format_amount(object.amount, object.currency_id)" />
         to the <t t-out="object.fund_id.name" />.
         <t t-if="object.state == 'paused'">We've stopped trying, so nothing more will be taken from this card.</t>
         <t t-else="">We'll try again on <t t-out="format_date(object.next_date)" />.</t>
@@ -52,19 +53,37 @@
         </field>
     </record>
 
-    <record id="mail_template_stopped" model="mail.template">
-        <field name="name">Hardship Fund: monthly contribution stopped</field>
+    <record id="mail_template_reminder" model="mail.template">
+        <field name="name">Hardship Fund: yearly payment coming up</field>
         <field name="model_id" ref="model_union_hardship_plan" />
-        <field name="subject">Your monthly contribution has stopped</field>
+        <field name="subject">Your yearly contribution is coming up on {{ format_date(object.next_date) }}</field>
+        <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="description">Sent three weeks before a yearly payment</field>
+        <field name="body_html" type="html">
+<div>
+    <p>Dear <t t-out="object.contributor_name" />,</p>
+    <p>Your yearly contribution of <t t-out="format_amount(object.amount, object.currency_id)" /> to the
+        <t t-out="object.fund_id.name" /> will be taken on <t t-out="format_date(object.next_date)" />.
+        If that's fine, there's nothing to do.</p>
+    <p>You can <a t-att-href="object._manage_url()">change the amount, use a different card, or stop</a> before then.</p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_stopped" model="mail.template">
+        <field name="name">Hardship Fund: recurring contribution stopped</field>
+        <field name="model_id" ref="model_union_hardship_plan" />
+        <field name="subject">Your recurring contribution has stopped</field>
         <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
         <field name="email_to">{{ object.email }}</field>
         <field name="description">Confirms that no more payments will be taken</field>
         <field name="body_html" type="html">
 <div>
     <p>Dear <t t-out="object.contributor_name" />,</p>
-    <p>Your monthly contribution of <t t-out="format_amount(object.amount, object.currency_id)" /> to the
-        <t t-out="object.fund_id.name" /> has stopped, and we've deleted the saved card. If you've just changed
-        cards, your new monthly contribution carries on.</p>
+    <p>Your recurring contribution of <t t-out="format_amount(object.amount, object.currency_id)" /> to the
+        <t t-out="object.fund_id.name" /> has stopped. No more payments will be taken, and we've
+        deleted the saved card.</p>
     <p>Thank you for everything you gave.</p>
 </div>
         </field>

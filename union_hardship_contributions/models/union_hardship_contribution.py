@@ -23,14 +23,12 @@ class UnionHardshipContribution(models.Model):
     email = fields.Char(required=True, readonly=True)
     amount = fields.Monetary(required=True, readonly=True)
     refunded_amount = fields.Monetary(string="Refunded", readonly=True)
-    monthly = fields.Boolean(readonly=True)
+    frequency = fields.Selection(
+        [("once", "Once"), ("monthly", "Monthly"), ("quarterly", "Quarterly"),
+         ("yearly", "Annually")], default="once", required=True, readonly=True)
     plan_id = fields.Many2one(
-        "union.hardship_plan", string="Monthly Contribution", readonly=True,
+        "union.hardship_plan", string="Recurring Contribution", readonly=True,
         index="btree_not_null", ondelete="restrict")
-    replaces_plan_id = fields.Many2one(
-        "union.hardship_plan", readonly=True, ondelete="set null",
-        help="The monthly contribution this one takes over from, when someone "
-             "changes their card.")
     state = fields.Selection(
         [("draft", "Not Paid"), ("paid", "Paid"), ("refunded", "Refunded")],
         default="draft", required=True, readonly=True)
@@ -78,6 +76,9 @@ class UnionHardshipContribution(models.Model):
                 {"name": self.contributor_name, "email": email})
         return self.partner_id
 
+    def _every(self):
+        return self.env["union.hardship_plan"].new({"frequency": self.frequency})._every()
+
     def _is_open_for_payment(self):
         """Not paid yet, and no payment on its way: nobody pays twice."""
         self.ensure_one()
@@ -96,20 +97,19 @@ class UnionHardshipContribution(models.Model):
         self._post_income(tx.payment_id, self.amount)
         if self.plan_id:
             self.plan_id._charge_succeeded()
-        elif self.monthly:
+        elif self.frequency != "once":
             self._start_plan(tx.token_id)
         self._send("union_hardship_contributions.mail_template_receipt")
 
     def _start_plan(self, token):
         if not token:
             # The provider took the payment without saving the card.
-            self.monthly = False
+            self.frequency = "once"
             return
         self.plan_id = self.env["union.hardship_plan"].create({
             "fund_id": self.fund_id.id, "partner_id": self.partner_id.id,
             "contributor_name": self.contributor_name, "email": self.email,
-            "amount": self.amount, "token_id": token.id})
-        self.replaces_plan_id.filtered(lambda p: p.state != "stopped")._stop()
+            "amount": self.amount, "frequency": self.frequency, "token_id": token.id})
 
     def _refunded(self, tx):
         amount = abs(tx.amount)

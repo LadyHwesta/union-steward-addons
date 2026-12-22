@@ -9,7 +9,7 @@
                 <field name="date" />
                 <field name="contributor_name" />
                 <field name="email" optional="show" />
-                <field name="monthly" />
+                <field name="frequency" />
                 <field name="currency_id" column_invisible="1" />
                 <field name="amount" sum="Total" />
                 <field name="refunded_amount" sum="Refunded" optional="show" />
@@ -37,7 +37,7 @@
                         </group>
                         <group>
                             <field name="fund_id" options="{'no_open': True}" />
-                            <field name="monthly" />
+                            <field name="frequency" />
                             <field name="plan_id" invisible="not plan_id" />
                             <field name="partner_id" />
                         </group>
@@ -63,7 +63,7 @@
                 <field name="email" />
                 <field name="name" />
                 <filter name="received" string="Received" domain="[('state', '!=', 'draft')]" />
-                <filter name="monthly" string="Monthly" domain="[('monthly', '=', True)]" />
+                <filter name="recurring" string="Recurring" domain="[('frequency', '!=', 'once')]" />
                 <filter name="unpaid" string="Not Paid" domain="[('state', '=', 'draft')]" />
                 <separator />
                 <filter name="date" string="Date" date="date" />
@@ -94,7 +94,8 @@
                 <field name="contributor_name" />
                 <field name="email" optional="show" />
                 <field name="currency_id" column_invisible="1" />
-                <field name="amount" sum="Each month" />
+                <field name="amount" />
+                <field name="frequency" />
                 <field name="start_date" />
                 <field name="next_date" />
                 <field name="state" widget="badge" decoration-success="state == 'active'"
@@ -116,7 +117,7 @@
                     <div class="oe_title"><h1><field name="contributor_name" /></h1></div>
                     <field name="currency_id" invisible="1" />
                     <group>
-                        <group><field name="amount" /><field name="start_date" />
+                        <group><field name="amount" /><field name="frequency" /><field name="start_date" />
                             <field name="next_date" /><field name="failures" invisible="not failures" /></group>
                         <group><field name="fund_id" options="{'no_open': True}" />
                             <field name="email" widget="email" /><field name="partner_id" /></group>
@@ -136,17 +137,18 @@
                 <field name="email" />
                 <filter name="current" string="Not Stopped" domain="[('state', '!=', 'stopped')]" />
                 <filter name="paused" string="Card Not Working" domain="[('state', '=', 'paused')]" />
+                <group><filter name="group_frequency" string="Frequency" context="{'group_by': 'frequency'}" /></group>
             </search>
         </field>
     </record>
     <record id="plan_action" model="ir.actions.act_window">
-        <field name="name">Monthly Contributions</field>
-        <field name="path">hardship-monthly</field>
+        <field name="name">Recurring Contributions</field>
+        <field name="path">hardship-recurring</field>
         <field name="res_model">union.hardship_plan</field>
         <field name="view_mode">list,form</field>
         <field name="context">{'search_default_current': 1}</field>
         <field name="help" type="html">
-            <p class="o_view_nocontent_smiling_face">No monthly contributions yet</p>
+            <p class="o_view_nocontent_smiling_face">No recurring contributions yet</p>
             <p>People start, change and stop their own on the website.</p>
         </field>
     </record>
@@ -158,7 +160,7 @@
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
                 <div class="oe_stat_button" groups="union_hardship_fund.group_hardship_manager">
-                    <field name="monthly_total" widget="statinfo" string="Given Monthly" /></div>
+                    <field name="recurring_total" widget="statinfo" string="Recurring per Month" /></div>
             </xpath>
             <xpath expr="//sheet/group" position="after">
                 <group string="Online Contributions">
@@ -174,7 +176,14 @@
                         <field name="contribution_min" />
                         <field name="contribution_url" widget="CopyClipboardChar" />
                     </group>
+                </group>
+                <group string="Words on the Page">
+                    <div class="text-muted" colspan="2">You can also change these on the page itself: open it on the website and
+                        choose Edit. Building blocks, such as pictures or your mission, can go above and below the form.</div>
+                    <field name="contribution_title" colspan="2" />
                     <field name="contribution_intro" colspan="2" />
+                    <field name="contribution_note" colspan="2" />
+                    <field name="contribution_thanks" colspan="2" />
                 </group>
             </xpath>
         </field>
@@ -182,6 +191,6 @@
 
     <menuitem id="menu_contributions" name="Contributions" parent="union_hardship_fund.menu_union_hardship"
               action="contribution_action" sequence="4" groups="union_hardship_fund.group_hardship_manager" />
-    <menuitem id="menu_plans" name="Monthly Contributions" parent="union_hardship_fund.menu_union_hardship"
+    <menuitem id="menu_plans" name="Recurring Contributions" parent="union_hardship_fund.menu_union_hardship"
               action="plan_action" sequence="5" groups="union_hardship_fund.group_hardship_manager" />
 </odoo>
