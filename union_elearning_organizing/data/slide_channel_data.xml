@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Built by build_course_data.py: edit the lessons and rebuild. -->
+<odoo noupdate="0">
+
+    <record id="channel_organizing" model="slide.channel">
+        <field name="name">Organizing and Outreach</field>
+        <field name="image_1920" type="base64" file="union_elearning_organizing/static/img/cover_organizing.png" />
+        <field name="channel_type">training</field>
+        <field name="description" type="html"><p>Plan a direct action, split the list of people to reach between your team, keep up with replies, and email the membership.</p></field>
+        <field name="visibility">members</field>
+        <field name="enroll">invite</field>
+        <field name="is_published" eval="True" />
+        <field name="enroll_group_ids" eval="[(6, 0, [ref('union_base.group_union_steward'), ])]" />
+    </record>
+    <record id="channel_organizing_s1" model="slide.slide">
+        <field name="channel_id" ref="channel_organizing" />
+        <field name="is_published" eval="True" />
+        <field name="name">Direct actions</field>
+        <field name="is_category" eval="True" />
+        <field name="sequence">10</field>
+    </record>
+    <record id="channel_organizing_s1_l1" model="slide.slide">
+        <field name="channel_id" ref="channel_organizing" />
+        <field name="is_published" eval="True" />
+        <field name="name">Planning an action</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">11</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>A petition, a button day, a rally: anything members do together to move the employer goes under <strong>Direct Actions</strong>.</p><ol class="oe-steps"><li><p>Open <span class="oe-path">Union › Direct Actions</span> and click <strong>New</strong>.</p></li><li><p>Name it so everyone will recognize it, and choose the <strong>Action Type</strong> and <strong>Date</strong>.</p></li><li><p>Choose the <strong>Organizer</strong>. With none, it shows on every steward's My Day as <em>No organizer</em>, for someone to take.</p></li><li><p>Add the <strong>Units</strong> it's for and the <strong>Participants</strong> helping run it.</p></li><li><p>In the notes, write what you're asking for, who can say yes to it, and your turnout goal.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_organizing/static/img/action.png" alt="A planned petition with its date, organizer, units and participants, and notes giving the ask, the target and the goal" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>the ask, who can grant it, and the goal, in one place.</p></div><div class="oe-callout oe-callout-good"><span class="oe-callout-icon"><i class="fa fa-lightbulb-o" /></span><div><span class="oe-callout-label">Set a goal you can count</span><p><em>70% of both units signed by the 30th</em> tells you whether you're ready. <em>Good turnout</em> doesn't.</p></div></div><p>Afterwards, click <strong>Completed</strong> in the bar at the top, and note how many took part and what the employer said. Completed actions count in the activity graph on My Day.</p></div></field>
+    </record>
+    <record id="channel_organizing_s2" model="slide.slide">
+        <field name="channel_id" ref="channel_organizing" />
+        <field name="is_published" eval="True" />
+        <field name="name">Reaching people</field>
+        <field name="is_category" eval="True" />
+        <field name="sequence">21</field>
+    </record>
+    <record id="channel_organizing_s2_l1" model="slide.slide">
+        <field name="channel_id" ref="channel_organizing" />
+        <field name="is_published" eval="True" />
+        <field name="name">Building and sharing out the list</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">22</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>An action's <strong>Outreach</strong> tab turns <em>we should talk to everyone</em> into a list with a name next to each person.</p><ol class="oe-steps"><li><p>On the <strong>Outreach</strong> tab, add your <strong>Outreach Team</strong>. They need a login here.</p></li><li><p>Click <strong>Add Contacts</strong>, choose people and click <strong>Add</strong>. Anyone already on the list is skipped.</p></li><li><p>Leave <strong>Split between the team now</strong> ticked to share them out evenly, or click <strong>Split Between Team</strong> later. People already assigned stay where they are.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_organizing/static/img/outreach_tab.png" alt="The Outreach tab with the team, a list of contacts each assigned to a teammate with a status, and the buttons to add and split" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>everyone has someone looking after them.</p></div><div class="oe-callout oe-callout-good"><span class="oe-callout-icon"><i class="fa fa-lightbulb-o" /></span><div><span class="oe-callout-label">Add a whole group at once</span><p>In Contacts, use the list view to select people, then <span class="oe-path">Actions › Add to Outreach List</span>.</p></div></div><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">Better matches</span><p>An even split is only a start. If someone knows a coworker well, change <strong>Assigned To</strong> on that row.</p></div></div></div></field>
+    </record>
+    <record id="channel_organizing_s2_l2" model="slide.slide">
+        <field name="channel_id" ref="channel_organizing" />
+        <field name="is_published" eval="True" />
+        <field name="name">Working your share</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">23</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p><span class="oe-path">Union › My Outreach</span> shows the people assigned to you who are still open. Switch to the board to see them by status:</p><div class="oe-diagram"><img src="/union_elearning_organizing/static/img/outreach_board.png" alt="A board with a column for each status, starting with To Contact, Contacted, Replied and Follow Up, and a card for each person" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>drag a card as things move along.</p></div><ol class="oe-steps"><li><p>Talk to them. A conversation beats an email.</p></li><li><p>Open their card, set the status, and write what you heard in the notes.</p></li><li><p>If you promised to get back to them, set an <strong>Activity</strong> with a date.</p></li></ol><p><strong>To email instead</strong>, first write the message on the action's Outreach tab. <code>{first_name}</code> and <code>{my_name}</code> are filled in for each person. Then:</p><ul><li><strong>Email</strong> on one person opens the message for you to read and change before sending.</li><li>In the list, select several and click <strong>Send Intro Email</strong>. It writes only to your own people who are still <em>To Contact</em>.</li></ul><p>Their status changes to <em>Contacted</em>. When they answer, it changes to <em>Replied</em> and you're notified.</p><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Think about where it lands</span><p>Use personal email addresses, not work ones. The employer may be able to read mail on its own systems.</p></div></div></div></field>
+    </record>
+    <record id="channel_organizing_s3" model="slide.slide">
+        <field name="channel_id" ref="channel_organizing" />
+        <field name="is_published" eval="True" />
+        <field name="name">Emailing the membership</field>
+        <field name="is_category" eval="True" />
+        <field name="sequence">33</field>
+    </record>
+    <record id="channel_organizing_s3_l1" model="slide.slide">
+        <field name="channel_id" ref="channel_organizing" />
+        <field name="is_published" eval="True" />
+        <field name="name">Mailing lists that look after themselves</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">34</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>Two kinds of list are kept up to date for you as members join, move or leave:</p><ul><li><strong>All Members</strong>: everyone with a facility or unit and an email address.</li><li><strong>One list for each bargaining unit</strong>, named after it.</li></ul><ol class="oe-steps"><li><p>Open <span class="oe-path">Union › Member Emails</span> and click <strong>New</strong>.</p></li><li><p>Write the <strong>Subject</strong>. Under <strong>Recipients</strong>, keep <em>Mailing List</em> and choose the list.</p></li><li><p>Choose a layout and write the message.</p></li><li><p>Click <strong>Test</strong> to send it to yourself. Read it on your phone, and click every link.</p></li><li><p>Click <strong>Send</strong>, or <strong>Schedule</strong> to choose a time.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_organizing/static/img/mailing.png" alt="A new member email with a subject and the Service and Technical unit's mailing list chosen as the recipients" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>check the list twice: a sent email can't be taken back.</p></div><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">Don't see Member Emails?</span><p>It needs the <strong>Email Marketing</strong> right. Ask whoever manages logins.</p></div></div><ul><li>Someone who unsubscribes from All Members stays unsubscribed, even if they change units.</li><li>HR and management are never on these lists.</li><li>Missing someone? Check that their record has an email address and a unit.</li></ul><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Never about one person's case</span><p>Grievances, discipline and hardship requests don't belong in a mass email, even without names. People can often guess.</p></div></div></div></field>
+    </record>
+    <record id="channel_organizing_quiz" model="slide.slide">
+        <field name="channel_id" ref="channel_organizing" />
+        <field name="is_published" eval="True" />
+        <field name="name">Check what you've learned</field>
+        <field name="slide_category">quiz</field>
+        <field name="sequence">84</field>
+    </record>
+    <record id="channel_organizing_q1" model="slide.question">
+        <field name="slide_id" ref="channel_organizing_quiz" />
+        <field name="sequence">1</field>
+        <field name="question">What does Split Between Team do to people who are already assigned?</field>
+    </record>
+    <record id="channel_organizing_q1_a1" model="slide.answer">
+        <field name="question_id" ref="channel_organizing_q1" />
+        <field name="sequence">1</field>
+        <field name="text_value">Shares everyone out again from the start</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_organizing_q1_a2" model="slide.answer">
+        <field name="question_id" ref="channel_organizing_q1" />
+        <field name="sequence">2</field>
+        <field name="text_value">Leaves them with whoever has them</field>
+        <field name="is_correct" eval="True" />
+    </record>
+    <record id="channel_organizing_q1_a3" model="slide.answer">
+        <field name="question_id" ref="channel_organizing_q1" />
+        <field name="sequence">3</field>
+        <field name="text_value">Removes them from the list</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_organizing_q2" model="slide.question">
+        <field name="slide_id" ref="channel_organizing_quiz" />
+        <field name="sequence">2</field>
+        <field name="question">You select ten people and click Send Intro Email. Who gets it?</field>
+    </record>
+    <record id="channel_organizing_q2_a1" model="slide.answer">
+        <field name="question_id" ref="channel_organizing_q2" />
+        <field name="sequence">1</field>
+        <field name="text_value">All ten</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_organizing_q2_a2" model="slide.answer">
+        <field name="question_id" ref="channel_organizing_q2" />
+        <field name="sequence">2</field>
+        <field name="text_value">Everyone on the action's list</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_organizing_q2_a3" model="slide.answer">
+        <field name="question_id" ref="channel_organizing_q2" />
+        <field name="sequence">3</field>
+        <field name="text_value">Those assigned to you who haven't been contacted and have an email address</field>
+        <field name="is_correct" eval="True" />
+    </record>
+    <record id="channel_organizing_q3" model="slide.question">
+        <field name="slide_id" ref="channel_organizing_quiz" />
+        <field name="sequence">3</field>
+        <field name="question">A member moves to another unit. What happens to the mailing lists?</field>
+    </record>
+    <record id="channel_organizing_q3_a1" model="slide.answer">
+        <field name="question_id" ref="channel_organizing_q3" />
+        <field name="sequence">1</field>
+        <field name="text_value">They move to the new unit's list by themselves</field>
+        <field name="is_correct" eval="True" />
+    </record>
+    <record id="channel_organizing_q3_a2" model="slide.answer">
+        <field name="question_id" ref="channel_organizing_q3" />
+        <field name="sequence">2</field>
+        <field name="text_value">You have to change the lists by hand</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_organizing_q3_a3" model="slide.answer">
+        <field name="question_id" ref="channel_organizing_q3" />
+        <field name="sequence">3</field>
+        <field name="text_value">They're removed from All Members</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_organizing_q4" model="slide.question">
+        <field name="slide_id" ref="channel_organizing_quiz" />
+        <field name="sequence">4</field>
+        <field name="question">Which is the more useful goal for a petition?</field>
+    </record>
+    <record id="channel_organizing_q4_a1" model="slide.answer">
+        <field name="question_id" ref="channel_organizing_q4" />
+        <field name="sequence">1</field>
+        <field name="text_value">As many signatures as possible</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_organizing_q4_a2" model="slide.answer">
+        <field name="question_id" ref="channel_organizing_q4" />
+        <field name="sequence">2</field>
+        <field name="text_value">70% of the unit signed by the 30th</field>
+        <field name="is_correct" eval="True" />
+    </record>
+    <record id="channel_organizing_q4_a3" model="slide.answer">
+        <field name="question_id" ref="channel_organizing_q4" />
+        <field name="sequence">3</field>
+        <field name="text_value">Good turnout</field>
+        <field name="is_correct" eval="False" />
+    </record>
+</odoo>

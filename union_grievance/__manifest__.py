@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "Union Steward Suite - Grievances",
-    "version": "19.0.3.1.0",
+    "version": "19.0.3.1.1",
     "category": "Association",
     "summary": "Grievance tracking that follows each contract's own procedure and deadlines",
     "description": """

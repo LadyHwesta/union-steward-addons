@@ -54,9 +54,14 @@ class UnionHardshipRequest(models.Model):
     def _fund_balance(self):
         fund_account = self.env.ref(
             "union_hardship_fund.analytic_account_hardship_fund")
-        lines = self.env["account.analytic.line"].search(
+        # sudo: stewards see the total next to a request without needing
+        # access to the accounting entries behind it.
+        lines = self.env["account.analytic.line"].sudo().search(
             [("auto_account_id", "=", fund_account.id)])
         return sum(lines.mapped("amount"))
+
+    def action_review(self):
+        self.write({"state": "under_review"})
 
     def action_approve(self):
         for request in self:

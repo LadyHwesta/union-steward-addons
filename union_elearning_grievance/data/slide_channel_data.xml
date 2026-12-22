@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Built by build_course_data.py: edit the lessons and rebuild. -->
+<odoo noupdate="0">
+
+    <record id="channel_grievance" model="slide.channel">
+        <field name="name">Handling Grievances</field>
+        <field name="image_1920" type="base64" file="union_elearning_grievance/static/img/cover_grievance.png" />
+        <field name="channel_type">training</field>
+        <field name="description" type="html"><p>Open a grievance, keep its deadline right at every step, and close it with a record the next steward can rely on.</p></field>
+        <field name="visibility">members</field>
+        <field name="enroll">invite</field>
+        <field name="is_published" eval="True" />
+        <field name="enroll_group_ids" eval="[(6, 0, [ref('union_base.group_union_steward'), ])]" />
+    </record>
+    <record id="channel_grievance_s1" model="slide.slide">
+        <field name="channel_id" ref="channel_grievance" />
+        <field name="is_published" eval="True" />
+        <field name="name">Opening a grievance</field>
+        <field name="is_category" eval="True" />
+        <field name="sequence">10</field>
+    </record>
+    <record id="channel_grievance_s1_l1" model="slide.slide">
+        <field name="channel_id" ref="channel_grievance" />
+        <field name="is_published" eval="True" />
+        <field name="name">Before you file</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">11</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>A grievance is a formal complaint that the employer broke the contract, or another rule your contract lets you grieve. Get the facts first, and look up the deadline right away: some are only a few days.</p><ul><li><strong>Who</strong> was involved, and who saw it?</li><li><strong>What</strong> happened, and <strong>when</strong> and <strong>where</strong>?</li><li><strong>Which article</strong> of the contract does it break?</li><li><strong>What would put it right?</strong></li></ul><p>You can usually ask the employer for information you need to look into it, such as schedules, policies or discipline records. Ask in writing, and keep a copy on the grievance.</p><div class="oe-callout oe-callout-good"><span class="oe-callout-icon"><i class="fa fa-lightbulb-o" /></span><div><span class="oe-callout-label">Every member, the same way</span><p>A union has a legal duty to represent everyone in the unit fairly. Good records of what you checked, and why you did or didn't go ahead, protect the member and you.</p></div></div></div></field>
+    </record>
+    <record id="channel_grievance_s1_l2" model="slide.slide">
+        <field name="channel_id" ref="channel_grievance" />
+        <field name="is_published" eval="True" />
+        <field name="name">Filling in the form</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">12</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><ol class="oe-steps"><li><p>Open <span class="oe-path">Union › Grievances</span> and click <strong>New</strong>.</p></li><li><p>Choose the <strong>Grievant</strong>. Their facility, unit and contract are filled in.</p></li><li><p>Choose yourself as <strong>Handling Steward</strong>. The deadline reminder goes to this person.</p></li><li><p>Choose the <strong>Procedure</strong>. Contracts often have more than one, and discipline usually has much shorter deadlines. The first <strong>Step</strong> is chosen for you.</p></li><li><p>Enter the <strong>Incident Date</strong> and the <strong>Contract Article/Section</strong>.</p></li><li><p><strong>Set Date of Current Step to the incident date</strong>, then check the <strong>Response Deadline Date</strong> against the contract. The next lesson explains why.</p></li><li><p>On the <strong>Description</strong> tab, write the statement: the facts, what was violated, and the remedy you want.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_grievance/static/img/grievance.png" alt="A grievance form with the grievant, procedure, contract article, dates, deadline and a short written statement" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>a grievance ready to file.</p></div><div class="oe-callout oe-callout-good"><span class="oe-callout-icon"><i class="fa fa-lightbulb-o" /></span><div><span class="oe-callout-label">Writing the statement</span><p>Keep it short and factual, and save the arguments for the meeting. <em>On or about</em> before a date, and <em>including but not limited to</em> before an article, leave room to correct a detail later.</p></div></div><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">Is it filed yet?</span><p>Saving it here is the union's own record. It doesn't send anything to the employer. File it with them the way your contract says, and attach a copy here.</p></div></div></div></field>
+    </record>
+    <record id="channel_grievance_s2" model="slide.slide">
+        <field name="channel_id" ref="channel_grievance" />
+        <field name="is_published" eval="True" />
+        <field name="name">Deadlines</field>
+        <field name="is_category" eval="True" />
+        <field name="sequence">22</field>
+    </record>
+    <record id="channel_grievance_s2_l1" model="slide.slide">
+        <field name="channel_id" ref="channel_grievance" />
+        <field name="is_published" eval="True" />
+        <field name="name">Getting the deadline right</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">23</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>Miss a deadline and, under many contracts, the grievance is lost however strong it was. This is the most important lesson in the course.</p><p>Each step has a number of days to act. Odoo counts them from <strong>Date of Current Step</strong>. So that box must hold <strong>the day the clock started</strong>:</p><ul><li>for the first step, the day of the incident or discipline;</li><li>for later steps, the day the employer's answer arrived.</li></ul><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Odoo fills in today</span><p>On a new grievance, and each time you click Next Step, the date is set to today. If the clock started earlier, change it. Otherwise the deadline shown is too late.</p></div></div><p>For example, a warning was issued on March 2 and the contract allows 7 days. You open the grievance on March 7:</p><table class="table table-sm"><thead><tr><th>Date of Current Step</th><th>Deadline shown</th><th>Real deadline</th></tr></thead><tbody><tr><td>March 7 (left as filled in)</td><td>March 14</td><td><strong>March 9: missed</strong></td></tr><tr><td>March 2 (the day it was issued)</td><td>March 9</td><td>March 9</td></tr></tbody></table><ul><li><strong>Always compare the deadline with the contract itself.</strong> You can type over it, for example if the employer agrees to more time. Get that in writing and attach it.</li><li>Business days skip weekends, but <strong>not holidays</strong>. Adjust for those yourself.</li><li>Some steps have no set number of days. Then no deadline is filled in and <strong>no reminder is made</strong>. Enter a date yourself so it isn't forgotten.</li></ul><p>The handling steward gets a to-do for the deadline, and it moves if the date changes.</p></div></field>
+    </record>
+    <record id="channel_grievance_s2_l2" model="slide.slide">
+        <field name="channel_id" ref="channel_grievance" />
+        <field name="is_published" eval="True" />
+        <field name="name">Moving through the steps</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">24</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>The bar at the top shows where the grievance is in its procedure.</p><div class="oe-diagram"><div class="oe-flow"><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-gavel" /></span>Act on this step</div><span class="oe-flow-arrow"><i class="fa fa-long-arrow-right" /></span><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-envelope-o" /></span>Employer answers</div><span class="oe-flow-arrow"><i class="fa fa-long-arrow-right" /></span><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-forward" /></span>Next Step</div><span class="oe-flow-arrow"><i class="fa fa-long-arrow-right" /></span><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-calendar-check-o" /></span>Check the date</div></div></div><p><strong>Stay on the current step until the employer answers</strong>, or until their time to answer runs out. If it isn't resolved:</p><ol class="oe-steps"><li><p>Click <strong>Next Step</strong>.</p></li><li><p>Change <strong>Date of Current Step</strong> to the day their answer arrived, if that wasn't today.</p></li><li><p>Check the new deadline, then log a note saying what they answered and attach it.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_grievance/static/img/next_step.png" alt="The top of a grievance at Step 2, with the Next Step button and the steps shown as a bar" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>Next Step moves the grievance on and works out a new deadline.</p></div><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">Waiting on the employer</span><p>Once you've filed, the deadline box still shows your own filing date. Change it to the day their answer is due, so the reminder comes when you need to chase it.</p></div></div><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">If they don't answer in time</span><p>Many contracts then let the union go to the next step. The procedure's notes say what yours does: <span class="oe-path">Union › Configuration › Grievance Procedures</span>.</p></div></div></div></field>
+    </record>
+    <record id="channel_grievance_s2_l3" model="slide.slide">
+        <field name="channel_id" ref="channel_grievance" />
+        <field name="is_published" eval="True" />
+        <field name="name">What's due, and what's late</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">25</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p><span class="oe-path">Union › Grievances</span> opens on the open ones. Overdue grievances are red.</p><div class="oe-diagram"><img src="/union_elearning_grievance/static/img/list.png" alt="The list of open grievances with their step and deadline; one row past its deadline is red" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>red means the deadline has passed and it's still open.</p></div><ul><li><strong>Deadline Passed</strong>, under Filters, shows only the late ones.</li><li>Group by <strong>Steward</strong> to see who's carrying the most.</li><li><strong>My Day</strong> lists yours, nearest deadline first.</li></ul><div class="oe-callout oe-callout-good"><span class="oe-callout-icon"><i class="fa fa-lightbulb-o" /></span><div><span class="oe-callout-label">Going on leave?</span><p>Change the <strong>Handling Steward</strong> on your open grievances. The reminder moves to them.</p></div></div></div></field>
+    </record>
+    <record id="channel_grievance_s3" model="slide.slide">
+        <field name="channel_id" ref="channel_grievance" />
+        <field name="is_published" eval="True" />
+        <field name="name">Working the case</field>
+        <field name="is_category" eval="True" />
+        <field name="sequence">35</field>
+    </record>
+    <record id="channel_grievance_s3_l1" model="slide.slide">
+        <field name="channel_id" ref="channel_grievance" />
+        <field name="is_published" eval="True" />
+        <field name="name">Messages, documents and Weingarten meetings</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">36</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>Keep everything about the case on the grievance, so another steward could take over tomorrow.</p><ul><li><strong>Log note</strong> for anything internal.</li><li>The paperclip for documents: the filed form, the employer's answers, schedules, photos.</li><li><strong>Send message</strong> to write to HR. Add them to <strong>To</strong> yourself; they're never added for you. Their reply comes back to the grievance.</li></ul><p>If it began with a Weingarten meeting, open that meeting and choose the grievance under <strong>Related Grievance</strong>. It then shows on the grievance's <strong>Weingarten Meetings</strong> tab, notes and all.</p><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Keep it private</span><p>Every steward can read every grievance. Leave out medical details the case doesn't need, and never include patient information.</p></div></div></div></field>
+    </record>
+    <record id="channel_grievance_s3_l2" model="slide.slide">
+        <field name="channel_id" ref="channel_grievance" />
+        <field name="is_published" eval="True" />
+        <field name="name">Grievances the employer files</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">37</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>Some contracts let the employer file a grievance against the union. Record it the same way: choose the procedure marked as filed by the <strong>Employer</strong>, and <strong>Filed By</strong> changes to match.</p><p>Contact your union representative the same day. The union's time to answer may already be running.</p></div></field>
+    </record>
+    <record id="channel_grievance_s3_l3" model="slide.slide">
+        <field name="channel_id" ref="channel_grievance" />
+        <field name="is_published" eval="True" />
+        <field name="name">Closing it</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">38</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><ol class="oe-steps"><li><p>Set the <strong>Outcome</strong>: Granted, Denied, Settled, Withdrawn, or Dismissed - Missed Deadline.</p></li><li><p>Write what was agreed in the <strong>Notes</strong> tab, and attach the signed settlement.</p></li><li><p>Change the <strong>State</strong> to <strong>Closed</strong>. The closing date is filled in and the reminder goes away.</p></li></ol><p>Then tell the member, whatever the result. If you won, tell their coworkers too, without private details.</p><div class="oe-callout oe-callout-good"><span class="oe-callout-icon"><i class="fa fa-lightbulb-o" /></span><div><span class="oe-callout-label">Closed doesn't mean gone</span><p>Remove the <strong>Open</strong> filter to find past grievances. How a similar case ended is often your best argument in the next one.</p></div></div></div></field>
+    </record>
+    <record id="channel_grievance_quiz" model="slide.slide">
+        <field name="channel_id" ref="channel_grievance" />
+        <field name="is_published" eval="True" />
+        <field name="name">Check what you've learned</field>
+        <field name="slide_category">quiz</field>
+        <field name="sequence">88</field>
+    </record>
+    <record id="channel_grievance_q1" model="slide.question">
+        <field name="slide_id" ref="channel_grievance_quiz" />
+        <field name="sequence">1</field>
+        <field name="question">A member was disciplined on Monday and you open the grievance on Thursday. What goes in Date of Current Step?</field>
+    </record>
+    <record id="channel_grievance_q1_a1" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q1" />
+        <field name="sequence">1</field>
+        <field name="text_value">Thursday, the day you opened it</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_grievance_q1_a2" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q1" />
+        <field name="sequence">2</field>
+        <field name="text_value">Monday, the day of the discipline</field>
+        <field name="is_correct" eval="True" />
+    </record>
+    <record id="channel_grievance_q1_a3" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q1" />
+        <field name="sequence">3</field>
+        <field name="text_value">Leave it empty</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_grievance_q2" model="slide.question">
+        <field name="slide_id" ref="channel_grievance_quiz" />
+        <field name="sequence">2</field>
+        <field name="question">When do you click Next Step?</field>
+    </record>
+    <record id="channel_grievance_q2_a1" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q2" />
+        <field name="sequence">1</field>
+        <field name="text_value">As soon as you've filed at the current step</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_grievance_q2_a2" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q2" />
+        <field name="sequence">2</field>
+        <field name="text_value">Every Friday</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_grievance_q2_a3" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q2" />
+        <field name="sequence">3</field>
+        <field name="text_value">When the employer has answered, or their time has run out, and it isn't resolved</field>
+        <field name="is_correct" eval="True" />
+    </record>
+    <record id="channel_grievance_q3" model="slide.question">
+        <field name="slide_id" ref="channel_grievance_quiz" />
+        <field name="sequence">3</field>
+        <field name="question">A step has no set number of days in the contract. What should you do?</field>
+    </record>
+    <record id="channel_grievance_q3_a1" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q3" />
+        <field name="sequence">1</field>
+        <field name="text_value">Enter a deadline yourself, so there's a reminder</field>
+        <field name="is_correct" eval="True" />
+    </record>
+    <record id="channel_grievance_q3_a2" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q3" />
+        <field name="sequence">2</field>
+        <field name="text_value">Nothing: Odoo will remind you anyway</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_grievance_q3_a3" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q3" />
+        <field name="sequence">3</field>
+        <field name="text_value">Close the grievance</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_grievance_q4" model="slide.question">
+        <field name="slide_id" ref="channel_grievance_quiz" />
+        <field name="sequence">4</field>
+        <field name="question">You've saved a new grievance in Odoo. Has the employer received it?</field>
+    </record>
+    <record id="channel_grievance_q4_a1" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q4" />
+        <field name="sequence">1</field>
+        <field name="text_value">Yes, Odoo emails it to HR</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_grievance_q4_a2" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q4" />
+        <field name="sequence">2</field>
+        <field name="text_value">No, you still file it the way the contract says</field>
+        <field name="is_correct" eval="True" />
+    </record>
+    <record id="channel_grievance_q4_a3" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q4" />
+        <field name="sequence">3</field>
+        <field name="text_value">Yes, if an HR rep is listed on it</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_grievance_q5" model="slide.question">
+        <field name="slide_id" ref="channel_grievance_quiz" />
+        <field name="sequence">5</field>
+        <field name="question">Who gets the deadline reminder?</field>
+    </record>
+    <record id="channel_grievance_q5_a1" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q5" />
+        <field name="sequence">1</field>
+        <field name="text_value">Every steward</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_grievance_q5_a2" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q5" />
+        <field name="sequence">2</field>
+        <field name="text_value">The HR rep</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_grievance_q5_a3" model="slide.answer">
+        <field name="question_id" ref="channel_grievance_q5" />
+        <field name="sequence">3</field>
+        <field name="text_value">The Handling Steward</field>
+        <field name="is_correct" eval="True" />
+    </record>
+</odoo>

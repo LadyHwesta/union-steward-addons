@@ -97,7 +97,7 @@ class UnionGrievance(models.Model):
 
     @api.onchange("step_id", "date_filed")
     def _onchange_deadline_suggestion(self):
-        for grievance in self:
+        for grievance in self.filtered("step_id"):
             deadline = grievance.step_id._deadline_from(grievance.date_filed)
             if deadline:
                 grievance.response_deadline_date = deadline

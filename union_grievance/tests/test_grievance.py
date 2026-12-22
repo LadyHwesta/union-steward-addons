@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from datetime import date
 
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 
 
 @tagged("post_install", "-at_install")
@@ -118,6 +118,17 @@ class TestGrievance(TransactionCase):
             "partner_id": self.grievant.id, "grievance_id": grievance.id,
         })
         self.assertIn(meeting, grievance.weingarten_meeting_ids)
+
+    def test_new_grievance_from_the_form(self):
+        """The New button: the form works out the deadline before any
+        procedure or step is chosen, then fills it in from the first step."""
+        form = Form(self.env["union.grievance"].with_user(self.steward_user))
+        form.partner_id = self.grievant
+        form.track_id = self.business
+        form.date_filed = date(2026, 12, 4)  # a Friday
+        self.assertEqual(form.step_id, self.business.step_ids[0])
+        self.assertEqual(form.response_deadline_date, date(2026, 12, 11))
+        self.assertEqual(form.save().contract_id, self.contract)
 
 
 @tagged("post_install", "-at_install")

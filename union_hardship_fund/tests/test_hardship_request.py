@@ -87,3 +87,17 @@ class TestHardshipRequest(AccountTestInvoicingCommon):
         request = self._create_request()
         with self.assertRaises(UserError):
             request.action_mark_paid()
+
+    def test_start_review(self):
+        request = self._create_request()
+        request.action_review()
+        self.assertEqual(request.state, "under_review")
+
+    def test_a_steward_without_accounting_sees_the_balance(self):
+        self._contribute(1000.0)
+        steward = self.env["res.users"].create({
+            "name": "Plain Steward", "login": "plain_steward",
+            "group_ids": [(6, 0, [self.env.ref("base.group_user").id,
+                                  self.env.ref("union_base.group_union_steward").id])]})
+        request = self._create_request()
+        self.assertEqual(request.with_user(steward).fund_balance, 1000.0)

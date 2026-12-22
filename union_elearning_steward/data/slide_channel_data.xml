@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Built by build_course_data.py: edit the lessons and rebuild. -->
+<odoo noupdate="0">
+
+    <record id="channel_steward" model="slide.channel">
+        <field name="name">Steward Essentials</field>
+        <field name="image_1920" type="base64" file="union_elearning_steward/static/img/cover_steward.png" />
+        <field name="channel_type">training</field>
+        <field name="description" type="html"><p>The everyday basics for a steward: your day at a glance, members and their contracts, the employer's people, and representing someone in a Weingarten meeting.</p></field>
+        <field name="visibility">members</field>
+        <field name="enroll">invite</field>
+        <field name="is_published" eval="True" />
+        <field name="enroll_group_ids" eval="[(6, 0, [ref('union_base.group_union_steward'), ])]" />
+    </record>
+    <record id="channel_steward_s1" model="slide.slide">
+        <field name="channel_id" ref="channel_steward" />
+        <field name="is_published" eval="True" />
+        <field name="name">Finding your way</field>
+        <field name="is_category" eval="True" />
+        <field name="sequence">10</field>
+    </record>
+    <record id="channel_steward_s1_l1" model="slide.slide">
+        <field name="channel_id" ref="channel_steward" />
+        <field name="is_published" eval="True" />
+        <field name="name">Your day on My Day</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">11</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p><strong>My Day</strong> gathers what needs you into one page, so you don't have to look through every menu. Open it from the apps menu.</p><ul><li><strong>Union activity</strong>: grievances, Weingarten meetings and direct actions over the last 12 weeks.</li><li><strong>Weingarten meetings</strong> and <strong>Direct actions</strong>: what's coming up for you.</li><li><strong>Grievances</strong>: the open ones you handle, nearest deadline first. Overdue ones say <em>Was due</em>.</li><li><strong>Outreach</strong>: people you've agreed to contact, with replies at the top.</li></ul><div class="oe-diagram"><img src="/union_elearning_steward/static/img/my_day.png" alt="My Day for a steward, with the union activity graph across the top, coming meetings on the left and grievances with their deadlines on the right" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>a steward's day: click any item to open it.</p></div><p>Below your own work are items nobody has yet, marked <em>New</em>, <em>No steward</em> or <em>Unassigned</em>. Click <strong>Take</strong> to make one yours.</p><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">No Take button?</span><p>It appears once your own contact is marked <strong>Is a Union Steward</strong>. Whoever manages your members list can tick it.</p></div></div><div class="oe-callout oe-callout-good"><span class="oe-callout-icon"><i class="fa fa-lightbulb-o" /></span><div><span class="oe-callout-label">Make it your start page</span><p>Click your name, then <strong>My Preferences</strong>, and tick <strong>Start on My Day</strong>.</p></div></div></div></field>
+    </record>
+    <record id="channel_steward_s1_l2" model="slide.slide">
+        <field name="channel_id" ref="channel_steward" />
+        <field name="is_published" eval="True" />
+        <field name="name">Members and their contract</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">12</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>The first questions are usually <em>who is this, and what does their contract say?</em> Both are on the member's record.</p><ol class="oe-steps"><li><p>Open <span class="oe-path">Union › Members</span> and search for their name.</p></li><li><p>Open their record and go to the <strong>Membership</strong> tab.</p></li><li><p>Check their <strong>Facility</strong>, <strong>Bargaining Unit</strong> and <strong>Contract</strong>. Two people in the same building can be in different units, with different contracts.</p></li><li><p>Their <strong>Shift</strong> is there too, with the contract's shift and differential terms beside it.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_steward/static/img/member.png" alt="A member's Membership tab showing facility, bargaining unit, contract, job classification, shift and the contract's differential terms" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>a member's unit decides which contract, and which deadlines, apply.</p></div><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">Can't change a member?</span><p>Reading is open to every steward. Adding or editing people needs the <strong>Contact: Creation</strong> right as well. Send corrections to whoever keeps the list.</p></div></div><p>Need another steward? <span class="oe-path">Union › Stewards</span> lists them all, with their shift and the units they represent.</p></div></field>
+    </record>
+    <record id="channel_steward_s1_l3" model="slide.slide">
+        <field name="channel_id" ref="channel_steward" />
+        <field name="is_published" eval="True" />
+        <field name="name">HR and management</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">13</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p><span class="oe-path">Union › HR and Management</span> lists the employer's people: their title, the facilities they cover and who they report to. Switch to the <strong>Hierarchy</strong> view to see the chain of command.</p><div class="oe-diagram"><img src="/union_elearning_steward/static/img/hierarchy.png" alt="The employer's people as a chart: the Chief HR Officer at the top, with the HR Manager and Director of Nursing below" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>who reports to whom, before you walk into the room.</p></div><p>They're listed for reference only, and the system keeps them out of union business:</p><ul><li>They can't be given a login.</li><li>They can't be made a follower, so they never get copies of your notes or messages.</li><li>They're never filled in for you as a recipient.</li></ul><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Send message or Log note?</span><p>On a grievance or meeting, <strong>Log note</strong> stays inside the union. <strong>Send message</strong> can go outside. To write to HR, use Send message and add them to <strong>To</strong> yourself. Read the To line every time before you send.</p></div></div></div></field>
+    </record>
+    <record id="channel_steward_s2" model="slide.slide">
+        <field name="channel_id" ref="channel_steward" />
+        <field name="is_published" eval="True" />
+        <field name="name">Weingarten meetings</field>
+        <field name="is_category" eval="True" />
+        <field name="sequence">23</field>
+    </record>
+    <record id="channel_steward_s2_l1" model="slide.slide">
+        <field name="channel_id" ref="channel_steward" />
+        <field name="is_published" eval="True" />
+        <field name="name">What the right is</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">24</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>A member who's called into an <strong>investigatory interview</strong>, one they reasonably believe could lead to discipline, can ask for a union representative. It's called a Weingarten right, after a 1975 US Supreme Court case.</p><p>The part people miss: <strong>the member has to ask.</strong> Unless your contract says otherwise, the employer doesn't have to offer. Once they ask, the employer can:</p><ul><li>wait until a representative arrives and has had time to talk privately with the member;</li><li>end the interview; or</li><li>let the member choose between going on without a representative and ending the interview.</li></ul><p>It usually doesn't cover a meeting held only to hand over discipline that's already decided, or to give instructions or training. Your contract may give more.</p><div class="oe-diagram"><div class="oe-flow"><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-hand-paper-o" /></span>Member asks</div><span class="oe-flow-arrow"><i class="fa fa-long-arrow-right" /></span><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-comments-o" /></span>You talk privately</div><span class="oe-flow-arrow"><i class="fa fa-long-arrow-right" /></span><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-users" /></span>The meeting</div><span class="oe-flow-arrow"><i class="fa fa-long-arrow-right" /></span><div class="oe-flow-step"><span class="oe-flow-step-icon"><i class="fa fa-pencil" /></span>Notes the same day</div></div></div><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">This is a summary, not legal advice</span><p>Rules differ for public employers, and your contract may add rights. If you're unsure, ask your union representative before the meeting.</p></div></div></div></field>
+    </record>
+    <record id="channel_steward_s2_l2" model="slide.slide">
+        <field name="channel_id" ref="channel_steward" />
+        <field name="is_published" eval="True" />
+        <field name="name">Recording a meeting, before and after</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">25</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>Add the meeting as soon as you hear about it. If nobody can go yet, add it anyway: it shows on every steward's My Day as <em>No steward</em>.</p><ol class="oe-steps"><li><p>Open <span class="oe-path">Union › Weingarten Meetings</span> and click <strong>New</strong>.</p></li><li><p>Choose the <strong>Employee</strong>. Their facility and unit, and the facility's HR rep, are filled in for you.</p></li><li><p>Enter the <strong>Subject</strong> and add yourself under <strong>Steward(s) Representing</strong>.</p></li><li><p>Fill in <strong>Release Requested On</strong> (when you asked to be released from work) and <strong>Scheduled Date</strong>, then click <strong>Scheduled</strong> in the bar at the top.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_steward/static/img/meeting_late.png" alt="A Weingarten meeting with a yellow warning that release was requested less than 48 hours before the meeting" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>asked for release too late: the form warns you.</p></div><p>Many contracts set how far ahead a steward must ask to be released. If yours does, the form shows a warning when the request was later than that, and the meeting turns red in the list. If you see it, ask for a later time or talk to your union representative.</p><p><strong>Straight after the meeting</strong>, while it's fresh:</p><ol class="oe-steps"><li><p>List anyone else from management who was there in <strong>Others Present</strong>.</p></li><li><p>In the notes, write the reason given for the meeting, the main questions and answers, any witnesses named, any documents shown, and what happens next.</p></li><li><p>Click <strong>Completed</strong> in the bar at the top.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_steward/static/img/meeting_done.png" alt="A completed Weingarten meeting with notes on the purpose, questions, documents shown and next step" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>notes someone else could pick up and use.</p></div><div class="oe-callout oe-callout-good"><span class="oe-callout-icon"><i class="fa fa-lightbulb-o" /></span><div><span class="oe-callout-label">Set yourself a reminder</span><p>If management promised an answer by Friday, click <strong>Activity</strong> on the meeting and set a to-do for Friday.</p></div></div></div></field>
+    </record>
+    <record id="channel_steward_quiz" model="slide.slide">
+        <field name="channel_id" ref="channel_steward" />
+        <field name="is_published" eval="True" />
+        <field name="name">Check what you've learned</field>
+        <field name="slide_category">quiz</field>
+        <field name="sequence">75</field>
+    </record>
+    <record id="channel_steward_q1" model="slide.question">
+        <field name="slide_id" ref="channel_steward_quiz" />
+        <field name="sequence">1</field>
+        <field name="question">When does a member have a right to a union representative in an investigatory interview?</field>
+    </record>
+    <record id="channel_steward_q1_a1" model="slide.answer">
+        <field name="question_id" ref="channel_steward_q1" />
+        <field name="sequence">1</field>
+        <field name="text_value">Always: the employer has to provide one</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_steward_q1_a2" model="slide.answer">
+        <field name="question_id" ref="channel_steward_q1" />
+        <field name="sequence">2</field>
+        <field name="text_value">When the member asks for one</field>
+        <field name="is_correct" eval="True" />
+    </record>
+    <record id="channel_steward_q1_a3" model="slide.answer">
+        <field name="question_id" ref="channel_steward_q1" />
+        <field name="sequence">3</field>
+        <field name="text_value">Only once a grievance has been filed</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_steward_q2" model="slide.question">
+        <field name="slide_id" ref="channel_steward_quiz" />
+        <field name="sequence">2</field>
+        <field name="question">You want to keep a thought about a case inside the union. What do you use?</field>
+    </record>
+    <record id="channel_steward_q2_a1" model="slide.answer">
+        <field name="question_id" ref="channel_steward_q2" />
+        <field name="sequence">1</field>
+        <field name="text_value">Log note</field>
+        <field name="is_correct" eval="True" />
+    </record>
+    <record id="channel_steward_q2_a2" model="slide.answer">
+        <field name="question_id" ref="channel_steward_q2" />
+        <field name="sequence">2</field>
+        <field name="text_value">Send message</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_steward_q2_a3" model="slide.answer">
+        <field name="question_id" ref="channel_steward_q2" />
+        <field name="sequence">3</field>
+        <field name="text_value">An email to the HR rep</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_steward_q3" model="slide.question">
+        <field name="slide_id" ref="channel_steward_quiz" />
+        <field name="sequence">3</field>
+        <field name="question">A Weingarten meeting shows a yellow warning. What does it mean?</field>
+    </record>
+    <record id="channel_steward_q3_a1" model="slide.answer">
+        <field name="question_id" ref="channel_steward_q3" />
+        <field name="sequence">1</field>
+        <field name="text_value">The member's dues have lapsed</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_steward_q3_a2" model="slide.answer">
+        <field name="question_id" ref="channel_steward_q3" />
+        <field name="sequence">2</field>
+        <field name="text_value">The meeting has been cancelled</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_steward_q3_a3" model="slide.answer">
+        <field name="question_id" ref="channel_steward_q3" />
+        <field name="sequence">3</field>
+        <field name="text_value">Release was requested later than the contract requires</field>
+        <field name="is_correct" eval="True" />
+    </record>
+    <record id="channel_steward_q4" model="slide.question">
+        <field name="slide_id" ref="channel_steward_quiz" />
+        <field name="sequence">4</field>
+        <field name="question">Where do you see which contract covers a member?</field>
+    </record>
+    <record id="channel_steward_q4_a1" model="slide.answer">
+        <field name="question_id" ref="channel_steward_q4" />
+        <field name="sequence">1</field>
+        <field name="text_value">On the Membership tab of their record</field>
+        <field name="is_correct" eval="True" />
+    </record>
+    <record id="channel_steward_q4_a2" model="slide.answer">
+        <field name="question_id" ref="channel_steward_q4" />
+        <field name="sequence">2</field>
+        <field name="text_value">In the HR and Management list</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_steward_q4_a3" model="slide.answer">
+        <field name="question_id" ref="channel_steward_q4" />
+        <field name="sequence">3</field>
+        <field name="text_value">In My Outreach</field>
+        <field name="is_correct" eval="False" />
+    </record>
+</odoo>

@@ -44,6 +44,25 @@ the separate `dms_onlyoffice` module in
 [odoo-addons](https://github.com/LadyHwesta/odoo-addons), which needs an
 ONLYOFFICE Docs server.
 
+### Courses
+
+eLearning courses that teach the suite, each its own module:
+
+- [`union_elearning_steward/`](union_elearning_steward/) - Steward Essentials:
+  My Day, members and contracts, HR and management, Weingarten meetings.
+- [`union_elearning_grievance/`](union_elearning_grievance/) - Handling
+  Grievances: filing, getting deadlines right, and closing.
+- [`union_elearning_organizing/`](union_elearning_organizing/) - Organizing
+  and Outreach: direct actions, shared outreach lists, member emails.
+- [`union_elearning_hardship_fund/`](union_elearning_hardship_fund/) - Running
+  the Hardship Fund: requests, decisions and payments.
+- [`union_elearning_setup/`](union_elearning_setup/) - Setting Up Your Local,
+  for officers: contracts, procedures, members and stewards.
+
+Stewards are enrolled in the first three; the other two are by invitation.
+[`union_elearning_theme/`](union_elearning_theme/) holds their shared look
+and the tools that build the lessons and take the screenshots.
+
 ### Contract packs
 
 A contract pack is a small data-only module that installs one real
