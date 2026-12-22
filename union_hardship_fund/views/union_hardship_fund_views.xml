@@ -26,6 +26,11 @@
                             <field name="recuse_same_facility" />
                             <field name="require_agreement" />
                             <field name="require_case_record" />
+                            <div colspan="2" class="text-muted">
+                                Small committee? Set Votes Needed to 1, tick
+                                Can Vote on the treasurer's seat, or untick
+                                Payer Can't Have Voted.
+                            </div>
                         </group>
                         <group string="Limits">
                             <field name="max_per_request" />

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     "name": "eLearning: Running the Hardship Fund",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.2.0",
     "category": "Website/eLearning",
     "summary": "For the committee: requests, votes, recusal, payments and the fund's settings",
     "description": """

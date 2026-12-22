@@ -39,6 +39,8 @@ or the committee's discussion.
 Submitted, Under Review, Approved or Denied, Paid; or Withdrawn. The status
 only moves by the buttons.
 
+- **What happens next**: a box at the top of each request says whether voting
+  is open, who still has to vote, and which members aren't ready to and why.
 - **Votes**: the fund's number of matching votes decides. Each voter confirms
   they have no conflict of interest. Changing the amount restarts the vote.
 - **Recusal**: by the member, by a fund manager, or by itself for someone's own

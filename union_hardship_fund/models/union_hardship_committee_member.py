@@ -124,6 +124,9 @@ class UnionHardshipCommitteeMember(models.Model):
                 })
                 seat.sudo().login_created = True
             seat.message_post(body=self.env._("Given access to the fund's requests."))
+            self.env["union.hardship_request"].sudo().search([
+                ("fund_id", "=", seat.fund_id.id),
+                ("state", "=", "under_review")])._ask_for_votes()
 
     def _remove_access(self, leaving=None):
         """When someone leaves: take the committee right away, and archive the

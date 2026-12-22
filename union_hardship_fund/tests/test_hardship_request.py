@@ -263,6 +263,58 @@ class TestHardshipFund(AccountTestInvoicingCommon):
         with self.assertRaises(UserError):
             self._request().action_review()
 
+    def test_the_form_says_what_happens_next(self):
+        request = self._request()
+        self.assertIn("Start Review", request.next_step)
+        request.action_review()
+        self.assertIn("Your vote is needed", request.with_user(self.ann).next_step)
+        self.assertNotIn("Your vote is needed", request.with_user(self.payer).next_step)
+        self._vote(request, self.ann, "deny")
+        self.env.invalidate_all()
+        self.assertNotIn("Ann", request.next_step)
+        self.assertIn("Bo", request.next_step)
+        self._vote(request, self.bo, "deny")
+        self.env.invalidate_all()
+        self.assertFalse(request.next_step)
+
+    def test_a_member_without_access_isnt_a_voter(self):
+        """An agreement alone isn't enough: they couldn't open the request."""
+        self._contribute(1000.0)
+        self.fund.approvals_required = 3
+        group = self.env.ref("union_hardship_fund.group_hardship_committee")
+        self.bo.write({"group_ids": [(3, group.id)]})
+        request = self._request()
+        self.assertTrue(request.short_of_voters)
+        self.assertIn("Bo (needs Give Access)", request.next_step)
+        with self.assertRaisesRegex(UserError, "Bo"):
+            request.action_review()
+        self.fund.approvals_required = 2
+        request.action_review()
+        self._vote(request, self.ann)
+        self.fund.member_ids.filtered(
+            lambda s: s.partner_id == self.bo.partner_id).action_give_access()
+        asked = request.sudo().activity_ids.user_id
+        self.assertIn(self.bo, asked)
+        self.assertNotIn(self.ann, asked)  # already voted
+
+    def test_approved_without_a_treasurer_says_so(self):
+        self._contribute(1000.0)
+        request = self._approved()
+        self.assertIn("treasurer pays", request.next_step)
+        self.fund.member_ids.filtered(lambda s: s.role == "treasurer").role = "reviewer"
+        self.env.invalidate_all()
+        self.assertIn("no active treasurer", request.next_step)
+
+    def test_one_person_can_run_a_small_fund(self):
+        self._contribute(1000.0)
+        self.fund.write({"approvals_required": 1, "separate_payer": False})
+        self.fund.member_ids.filtered(lambda s: s.user_id == self.payer).can_vote = True
+        request = self._request(user=self.payer)
+        request.action_review()
+        self._vote(request, self.payer)
+        request.with_user(self.payer).action_mark_paid()
+        self.assertEqual(request.state, "paid")
+
     # ---- stewards outside the committee ----
 
     def test_steward_submits_and_hears_the_outcome_only(self):

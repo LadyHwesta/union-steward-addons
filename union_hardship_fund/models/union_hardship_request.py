@@ -65,6 +65,7 @@ class UnionHardshipRequest(models.Model):
         string="Votes So Far", compute="_compute_voting", groups=COMMITTEE)
     short_of_voters = fields.Boolean(compute="_compute_voting", groups=COMMITTEE)
     my_vote_open = fields.Boolean(compute="_compute_voting")
+    next_step = fields.Char(compute="_compute_voting", groups=COMMITTEE)
 
     # ---- the case record (Rev. Rul. 56-304) ----
     need_category = fields.Selection(
@@ -138,10 +139,11 @@ class UnionHardshipRequest(models.Model):
                 no=len(votes.filtered(lambda v: v.decision == "deny")), need=need)
             voters = case._eligible_voters() if case.fund_id else []
             request.short_of_voters = (
-                case.state == "under_review" and len(voters) < need)
+                case.state in ("submitted", "under_review") and len(voters) < need)
             request.my_vote_open = (
                 case.state == "under_review" and self.env.user in (
                     voters.user_id if voters else self.env["res.users"]))
+            request.next_step = case._next_step(voters, need) if case.fund_id else False
 
     @api.depends("partner_id.street", "partner_id.city", "need_category",
                  "reason", "verification", "selection_basis", "relationship",
@@ -161,6 +163,64 @@ class UnionHardshipRequest(models.Model):
                  self.env._("their relationship to the fund's people")),
             ]
             request.case_missing = ", ".join(label for ok, label in checks if not ok)
+
+    def _next_step(self, voters, need):
+        """What has to happen now, and who it's waiting for. Called in sudo."""
+        self.ensure_one()
+        _ = self.env._
+        if self.state not in ("submitted", "under_review", "approved"):
+            return False
+        if self.state == "approved":
+            if self.fund_id._current_seats().filtered(
+                    lambda seat: seat.role == "treasurer" and seat.can_open_requests):
+                return _("Approved. The treasurer pays the member, then clicks Mark Paid.")
+            return _("Approved, but the fund has no active treasurer to pay it. "
+                     "Add one in Hardship Fund > Committee.")
+        lines = []
+        if len(voters) < need:
+            lines.append(_(
+                "This fund needs %(need)s matching votes, but only %(have)s "
+                "committee members can vote on this request.",
+                need=need, have=len(voters)))
+            waiting = self._not_ready_voters()
+            if waiting:
+                lines.append(_("Not ready to vote: %s.", "; ".join(waiting)))
+            lines.append(_("Fix this in Hardship Fund > Committee, or change "
+                           "Votes Needed in Fund Settings."))
+        elif self.state == "submitted":
+            lines.append(_("Voting isn't open yet. Click Start Review to open it."))
+        if self.state == "under_review":
+            voted = self.vote_ids.user_id
+            if self.env.user in voters.user_id - voted:
+                lines.append(_("Your vote is needed: click Vote to Approve or Vote to Deny."))
+            left = voters.filtered(lambda s: s.user_id not in voted)
+            if left:
+                lines.append(_("Still to vote: %s.", ", ".join(left.partner_id.mapped("name"))))
+            if self.fund_id.require_case_record and self.case_missing:
+                lines.append(_("It can't be approved until the Case Record tab is complete."))
+        return " ".join(lines)
+
+    def _not_ready_voters(self):
+        """Seats with a vote that can't use it yet, and why. Called in sudo."""
+        _ = self.env._
+        today = fields.Date.context_today(self)
+        result = []
+        for seat in self.fund_id.member_ids.filtered(lambda s: s.active and s.can_vote):
+            if self._conflict_of(seat) or (
+                    seat.user_id and seat.user_id in self.recused_user_ids):
+                continue
+            why = []
+            if seat.date_start and seat.date_start > today:
+                why.append(_("term hasn't started"))
+            if seat.date_end and seat.date_end < today:
+                why.append(_("term has ended"))
+            if seat.fund_id.require_agreement and not seat.agreement_date:
+                why.append(_("no Agreement Signed date"))
+            if not seat.can_open_requests:
+                why.append(_("needs Give Access"))
+            if why:
+                result.append(f"{seat.partner_id.name} ({', '.join(why)})")
+        return result
 
     # ---- access ----
 
@@ -254,7 +314,7 @@ class UnionHardshipRequest(models.Model):
     def _eligible_voters(self):
         case = self.sudo()
         return case.fund_id._current_seats().filtered(
-            lambda s: s.can_vote and s.user_id
+            lambda s: s.can_vote and s.can_open_requests
             and s.user_id not in case.recused_user_ids and not case._conflict_of(s))
 
     # ---- the steps ----
@@ -271,11 +331,7 @@ class UnionHardshipRequest(models.Model):
                     case._recuse(seat.user_id, reason)
             voters, need = case._eligible_voters(), case.fund_id.approvals_required
             if len(voters) < need:
-                raise UserError(self.env._(
-                    "This fund needs %(need)s matching votes, but only %(have)s "
-                    "committee members can vote on this request. Check the "
-                    "committee, or the votes needed in the fund's settings.",
-                    need=need, have=len(voters)))
+                raise UserError(case._next_step(voters, need))
             # The submitter follows it by default: the discussion isn't theirs.
             submitter = case.create_uid.partner_id
             if submitter not in voters.partner_id:
@@ -289,7 +345,8 @@ class UnionHardshipRequest(models.Model):
     def _ask_for_votes(self):
         for request in self.sudo():
             for seat in request._eligible_voters():
-                if seat.user_id not in request.activity_ids.user_id:
+                if seat.user_id not in (
+                        request.activity_ids.user_id | request.vote_ids.user_id):
                     request.activity_schedule(
                         "mail.mail_activity_data_todo", user_id=seat.user_id.id,
                         summary=self.env._("Vote on this hardship request"))
@@ -438,7 +495,8 @@ class UnionHardshipRequest(models.Model):
             if fund.separate_payer and self.env.user in case.vote_ids.user_id:
                 raise UserError(self.env._(
                     "You voted on this request, so someone else has to record "
-                    "the payment."))
+                    "the payment. A small committee can turn this rule off in "
+                    "Fund Settings: Payer Can't Have Voted."))
             if not fund.allow_overspend and case.amount_approved > fund.balance:
                 raise UserError(self.env._("The fund doesn't hold enough to pay this."))
             move = case._post_disbursement()

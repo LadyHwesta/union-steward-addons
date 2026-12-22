@@ -37,12 +37,17 @@
                            statusbar_visible="submitted,under_review,approved,paid" />
                 </header>
                 <sheet>
+                    <field name="short_of_voters" invisible="1"
+                           groups="union_hardship_fund.group_hardship_committee" />
                     <div class="alert alert-warning" role="alert"
                          groups="union_hardship_fund.group_hardship_committee"
-                         invisible="not short_of_voters">
-                        Too few committee members can vote on this request to
-                        decide it. Add someone to the committee, or change the
-                        votes needed in Fund Settings.
+                         invisible="not id or not next_step or not short_of_voters">
+                        <field name="next_step" class="d-inline" />
+                    </div>
+                    <div class="alert alert-info" role="status"
+                         groups="union_hardship_fund.group_hardship_committee"
+                         invisible="not id or not next_step or short_of_voters">
+                        <field name="next_step" class="d-inline" />
                     </div>
                     <div class="oe_button_box" name="button_box">
                         <div class="oe_stat_button"

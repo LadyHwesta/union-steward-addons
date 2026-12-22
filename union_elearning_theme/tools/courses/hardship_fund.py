@@ -56,7 +56,10 @@ COURSE = {
                   "votes again on the new amount."),
             ]),
             ("Voting", [
-                steps("Read the request and the case record.",
+                p("Voting opens when someone on the committee clicks <strong>Start Review</strong>. Until then there are "
+                  "no vote buttons. The box at the top of a request says what happens next, and who still has to vote."),
+                steps("Open the request from your to-do, or from " + path("Union", "Hardship Fund", "Requests") + ".",
+                      "Read the request and the case record.",
                       "Discuss it with <strong>Log note</strong>. Never use Send message for this: it can go outside "
                       "the committee.",
                       "Click <strong>Vote to Approve</strong> or <strong>Vote to Deny</strong>.",
@@ -65,6 +68,9 @@ COURSE = {
                      "there's no conflict of interest", "your vote is kept with the case."),
                 p("The request is decided as soon as there are enough matching votes. You can change your vote until "
                   "then by voting again."),
+                note("No vote buttons?", "Either the review hasn't started, or your seat has no vote. If the box says "
+                     "someone isn't ready, open them in the Committee list: they need an <strong>Agreement "
+                     "Signed</strong> date, and an administrator has to click <strong>Give Access</strong>."),
                 ul("The limits in the fund's settings are checked for you: the most per request, the most per person in "
                    "12 months, and what the fund has left.",
                    "The steward who entered the request is told the outcome, not the reasons.",
@@ -125,6 +131,10 @@ COURSE = {
                    "<strong>Limits</strong>: 0 means no limit.",
                    "<strong>Assistance Account</strong> and <strong>Paid From</strong>: Mark Paid won't work until both "
                    "are chosen. You need accounting rights to see them."),
+                note("A small committee?", "Normally the treasurer pays and doesn't vote. If you don't have enough "
+                     "people for that, tick <strong>Can Vote</strong> on the treasurer's seat, set <strong>Votes "
+                     "Needed</strong> to 1, or untick <strong>Payer Can't Have Voted</strong>. Change only what you "
+                     "have to: a second person checking each payment protects everyone."),
                 warn("If you import bank statements", "Choose <strong>Outstanding Payments</strong> for Paid From, not "
                      "the bank account. The payment is then matched when the statement comes in. With the bank account "
                      "itself, it would be counted twice."),
