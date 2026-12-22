@@ -179,12 +179,18 @@ class UnionHardshipRequest(models.Model):
         lines = []
         if len(voters) < need:
             lines.append(_(
-                "This fund needs %(need)s matching votes, but only %(have)s "
-                "committee members can vote on this request.",
+                "This fund needs %(need)s matching votes. Committee members "
+                "who can vote on this request: %(have)s.",
                 need=need, have=len(voters)))
             waiting = self._not_ready_voters()
             if waiting:
                 lines.append(_("Not ready to vote: %s.", "; ".join(waiting)))
+            conflicted = self.fund_id.member_ids.filtered(
+                lambda s: s.active and s.can_vote and (self._conflict_of(s) or (
+                    s.user_id and s.user_id in self.recused_user_ids)))
+            if conflicted:
+                lines.append(_("Can't vote because of a conflict of interest: %s.",
+                               ", ".join(conflicted.partner_id.mapped("name"))))
             lines.append(_("Fix this in Hardship Fund > Committee, or change "
                            "Votes Needed in Fund Settings."))
         elif self.state == "submitted":

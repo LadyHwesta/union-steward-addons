@@ -297,6 +297,11 @@ class TestHardshipFund(AccountTestInvoicingCommon):
         self.assertIn(self.bo, asked)
         self.assertNotIn(self.ann, asked)  # already voted
 
+    def test_short_of_voters_names_the_conflicts(self):
+        self.fund.approvals_required = 3
+        request = self._request(partner_id=self.ann.partner_id.id)
+        self.assertIn("conflict of interest: Ann.", request.next_step)
+
     def test_approved_without_a_treasurer_says_so(self):
         self._contribute(1000.0)
         request = self._approved()
