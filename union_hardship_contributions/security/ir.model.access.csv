@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_contribution_manager,contribution manager,model_union_hardship_contribution,union_hardship_fund.group_hardship_manager,1,0,0,0
+access_plan_manager,plan manager,model_union_hardship_plan,union_hardship_fund.group_hardship_manager,1,1,0,0

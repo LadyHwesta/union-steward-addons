@@ -241,6 +241,13 @@ env['mailing.mailing'].create({
     'body_html': "<p>Hi all,</p><p>Our next unit meeting is Thursday at 5:30 pm in the union hall. We'll go over the "
                  "staffing petition.</p><p>Dana</p>"})
 
+# ---- online contributions, when that app is installed: Odoo's Demo provider takes the "payments" ----
+if 'union.hardship_contribution' in env:
+    income = env['account.account'].create({
+        'name': "Hardship Fund Contributions", 'code': "410900", 'account_type': 'income_other'})
+    hf.write({'contribution_account_id': income.id, 'contributions_open': True,
+              'timezone': 'America/Los_Angeles'})
+
 env.cr.commit()
 print("Sample local ready:", P.search_count([('union_facility_id', '!=', False)]), "members, fund balance",
       hf.balance)

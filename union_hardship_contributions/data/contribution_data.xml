@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="sequence_contribution" model="ir.sequence">
+        <field name="name">Hardship Fund Contribution</field>
+        <field name="code">union.hardship_contribution</field>
+        <field name="prefix">HC/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="use_date_range" eval="True" />
+        <field name="company_id" eval="False" />
+    </record>
+    <record id="cron_charge_monthly" model="ir.cron">
+        <field name="name">Hardship Fund: take monthly contributions</field>
+        <field name="model_id" ref="model_union_hardship_plan" />
+        <field name="state">code</field>
+        <field name="code">model._cron_charge()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

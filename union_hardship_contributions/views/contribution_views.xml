@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="contribution_view_list" model="ir.ui.view">
+        <field name="name">union.hardship_contribution.list</field>
+        <field name="model">union.hardship_contribution</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="name" />
+                <field name="date" />
+                <field name="contributor_name" />
+                <field name="email" optional="show" />
+                <field name="monthly" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="amount" sum="Total" />
+                <field name="refunded_amount" sum="Refunded" optional="show" />
+                <field name="state" widget="badge" decoration-success="state == 'paid'"
+                       decoration-warning="state == 'refunded'" decoration-muted="state == 'draft'" />
+            </list>
+        </field>
+    </record>
+    <record id="contribution_view_form" model="ir.ui.view">
+        <field name="name">union.hardship_contribution.form</field>
+        <field name="model">union.hardship_contribution</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header><field name="state" widget="statusbar" statusbar_visible="draft,paid" /></header>
+                <sheet>
+                    <div class="oe_title"><span class="text-muted"><field name="name" /></span>
+                        <h1><field name="contributor_name" /></h1></div>
+                    <field name="currency_id" invisible="1" />
+                    <group>
+                        <group>
+                            <field name="amount" />
+                            <field name="refunded_amount" invisible="not refunded_amount" />
+                            <field name="date" />
+                            <field name="email" widget="email" />
+                        </group>
+                        <group>
+                            <field name="fund_id" options="{'no_open': True}" />
+                            <field name="monthly" />
+                            <field name="plan_id" invisible="not plan_id" />
+                            <field name="partner_id" />
+                        </group>
+                    </group>
+                    <notebook groups="account.group_account_invoice">
+                        <page string="Payments" name="payments">
+                            <field name="transaction_ids"><list><field name="reference" /><field name="provider_id" />
+                                <field name="amount" /><field name="currency_id" column_invisible="1" />
+                                <field name="state" /><field name="state_message" /></list></field>
+                        </page>
+                        <page string="Accounting Entries" name="entries"><field name="move_ids" /></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="contribution_view_search" model="ir.ui.view">
+        <field name="name">union.hardship_contribution.search</field>
+        <field name="model">union.hardship_contribution</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="contributor_name" />
+                <field name="email" />
+                <field name="name" />
+                <filter name="received" string="Received" domain="[('state', '!=', 'draft')]" />
+                <filter name="monthly" string="Monthly" domain="[('monthly', '=', True)]" />
+                <filter name="unpaid" string="Not Paid" domain="[('state', '=', 'draft')]" />
+                <separator />
+                <filter name="date" string="Date" date="date" />
+                <group>
+                    <filter name="group_contributor" string="Contributor" context="{'group_by': 'email'}" />
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="contribution_action" model="ir.actions.act_window">
+        <field name="name">Contributions</field>
+        <field name="path">hardship-contributions</field>
+        <field name="res_model">union.hardship_contribution</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_received': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No contributions yet</p>
+            <p>They appear here as people give on the website. The page's address is in Fund Settings.</p>
+        </field>
+    </record>
+
+    <record id="plan_view_list" model="ir.ui.view">
+        <field name="name">union.hardship_plan.list</field>
+        <field name="model">union.hardship_plan</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="contributor_name" />
+                <field name="email" optional="show" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="amount" sum="Each month" />
+                <field name="start_date" />
+                <field name="next_date" />
+                <field name="state" widget="badge" decoration-success="state == 'active'"
+                       decoration-warning="state == 'paused'" decoration-muted="state == 'stopped'" />
+            </list>
+        </field>
+    </record>
+    <record id="plan_view_form" model="ir.ui.view">
+        <field name="name">union.hardship_plan.form</field>
+        <field name="model">union.hardship_plan</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_stop" type="object" string="Stop" invisible="state == 'stopped'"
+                            confirm="No more payments will be taken, and the contributor is told by email. Only they can start again." />
+                    <field name="state" widget="statusbar" statusbar_visible="active,stopped" />
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="contributor_name" /></h1></div>
+                    <field name="currency_id" invisible="1" />
+                    <group>
+                        <group><field name="amount" /><field name="start_date" />
+                            <field name="next_date" /><field name="failures" invisible="not failures" /></group>
+                        <group><field name="fund_id" options="{'no_open': True}" />
+                            <field name="email" widget="email" /><field name="partner_id" /></group>
+                    </group>
+                    <field name="contribution_ids"><list><field name="name" /><field name="date" />
+                        <field name="currency_id" column_invisible="1" /><field name="amount" /><field name="state" /></list></field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="plan_view_search" model="ir.ui.view">
+        <field name="name">union.hardship_plan.search</field>
+        <field name="model">union.hardship_plan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="contributor_name" />
+                <field name="email" />
+                <filter name="current" string="Not Stopped" domain="[('state', '!=', 'stopped')]" />
+                <filter name="paused" string="Card Not Working" domain="[('state', '=', 'paused')]" />
+            </search>
+        </field>
+    </record>
+    <record id="plan_action" model="ir.actions.act_window">
+        <field name="name">Monthly Contributions</field>
+        <field name="path">hardship-monthly</field>
+        <field name="res_model">union.hardship_plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_current': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No monthly contributions yet</p>
+            <p>People start, change and stop their own on the website.</p>
+        </field>
+    </record>
+
+    <record id="fund_view_form" model="ir.ui.view">
+        <field name="name">union.hardship_fund.form.contributions</field>
+        <field name="model">union.hardship_fund</field>
+        <field name="inherit_id" ref="union_hardship_fund.union_hardship_fund_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <div class="oe_stat_button" groups="union_hardship_fund.group_hardship_manager">
+                    <field name="monthly_total" widget="statinfo" string="Given Monthly" /></div>
+            </xpath>
+            <xpath expr="//sheet/group" position="after">
+                <group string="Online Contributions">
+                    <group>
+                        <field name="contributions_open" />
+                        <field name="contribution_account_id" options="{'no_create': True}"
+                               groups="account.group_account_invoice" />
+                        <field name="timezone" />
+                        <field name="gifts_deductible" />
+                    </group>
+                    <group>
+                        <field name="contribution_amounts" />
+                        <field name="contribution_min" />
+                        <field name="contribution_url" widget="CopyClipboardChar" />
+                    </group>
+                    <field name="contribution_intro" colspan="2" />
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_contributions" name="Contributions" parent="union_hardship_fund.menu_union_hardship"
+              action="contribution_action" sequence="4" groups="union_hardship_fund.group_hardship_manager" />
+    <menuitem id="menu_plans" name="Monthly Contributions" parent="union_hardship_fund.menu_union_hardship"
+              action="plan_action" sequence="5" groups="union_hardship_fund.group_hardship_manager" />
+</odoo>
