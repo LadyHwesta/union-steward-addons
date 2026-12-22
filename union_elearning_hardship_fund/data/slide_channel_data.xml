@@ -89,19 +89,27 @@
         <field name="sequence">37</field>
         <field name="html_content" type="html"><div class="oe-course-content"><p>The fund is a tag in the accounts called <em>Hardship Fund</em>. Anything with that tag, in the fund's own books, counts towards the balance. To record a contribution:</p><ol class="oe-steps"><li><p>In Accounting (it may be called Invoicing), open <strong>Journal Entries</strong> and click <strong>New</strong>.</p></li><li><p>Add a line for the account the money went into, as a debit.</p></li><li><p>Add a line for the income account, as a credit, and set its <strong>Analytic Distribution</strong> to <strong>Hardship Fund, 100%</strong>.</p></li><li><p>Click <strong>Post</strong>, then check that the balance went up in <span class="oe-path">Union › Hardship Fund › Fund Settings</span>.</p></li></ol><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Tag only the income line</span><p>If both lines have the tag they cancel out, and the balance doesn't change.</p></div></div><p>If money arrives as a bank statement line, use the same tag when you match it to the income account.</p></div></field>
     </record>
+    <record id="channel_hardship_fund_s3_l3" model="slide.slide">
+        <field name="channel_id" ref="channel_hardship_fund" />
+        <field name="is_published" eval="True" />
+        <field name="name">Taking contributions online</field>
+        <field name="slide_category">article</field>
+        <field name="sequence">38</field>
+        <field name="html_content" type="html"><div class="oe-course-content"><p>The fund can have its own page on your website, where anyone can give by card: once, monthly, quarterly or annually. It's separate from payroll, and the employer isn't told who gives.</p><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">Is it installed?</span><p>This is an optional app, <strong>Hardship Fund Contributions</strong>. If fund managers don't see <span class="oe-path">Union › Hardship Fund › Contributions</span>, ask your administrator about it. The rest of this lesson is for fund managers.</p></div></div><div class="oe-diagram"><img src="/union_elearning_hardship_fund/static/img/contribute.png" alt="The contribution page, with a choice of once, monthly, quarterly or annually, suggested amounts, and boxes for a name and email" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>what a contributor sees.</p></div><p><strong>Before you open it</strong></p><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Check that you're allowed to ask</span><p>Many states require a charity to register before it asks for money. Wait until the fund's filings are through, and ask your attorney if you aren't sure.</p></div></div><ol class="oe-steps"><li><p>Have your administrator connect a <strong>payment provider</strong>, such as Stripe, in the fund's own name. It has to allow saving cards, or people can only give once.</p></li><li><p>In <span class="oe-path">Union › Hardship Fund › Fund Settings</span>, under <strong>Online Contributions</strong>, choose the <strong>Contributions Account</strong> and <strong>Time Zone</strong>. You need accounting rights to see the account.</p></li><li><p>Under <strong>Words on the Page</strong>, make the title, introduction and thank-you text your own. You can also open the page on the website and click <strong>Edit</strong>.</p></li><li><p>Open the <strong>Page Address</strong> and try it with a test card. Until you open it to everyone, only fund managers can see the page.</p></li><li><p>Have your administrator take the payment provider out of test mode. Then turn on <strong>Take Contributions Online</strong>.</p></li></ol><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Tax-deductible?</span><p>Turn on <strong>Contributions Are Tax-Deductible</strong> only once the IRS has recognized the fund as a 501(c)(3). It changes what the page and every receipt say.</p></div></div><p><strong>Once it's open</strong></p><div class="oe-diagram"><img src="/union_elearning_hardship_fund/static/img/contributions.png" alt="The Contributions list with each contribution's number, date, contributor, frequency and amount" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>only fund managers see who gave. The rest of the committee sees the balance.</p></div><ul><li>Each contribution is added to the books and the balance for you, and a receipt is emailed. <strong>Don't enter it again</strong> in Journal Entries.</li><li>The balance goes up by the full amount given. The provider's fees are recorded when you match its payout to your bank.</li><li>To refund a contribution, have whoever does the fund's books refund the payment in Accounting. The balance goes down by itself.</li></ul><p><strong>Monthly, quarterly and annual contributions</strong></p><p>Their cards are charged automatically. You'll find them in <span class="oe-path">Union › Hardship Fund › Recurring Contributions</span>.</p><table class="table table-sm"><thead><tr><th>What happens</th><th>What to do</th></tr></thead><tbody><tr><td>Someone wants to change the amount, use a different card or stop</td><td>Point them to the link in any of their receipts. They don't need a login.</td></tr><tr><td>They can't find a receipt, and want to stop</td><td>Open their recurring contribution and click <strong>Stop</strong>. They're told by email, and only they can start again.</td></tr><tr><td>A card is declined</td><td>Nothing yet. It's tried again after three days, and they're emailed each time. After the third time, payments go on hold until they use a different card.</td></tr><tr><td>An annual payment is coming up</td><td>Nothing. They're emailed three weeks before.</td></tr></tbody></table><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Treat the link like a key</span><p>Anyone with the link in a receipt can change or stop that contribution. Don't forward someone's receipt.</p></div></div><div class="oe-callout oe-callout-good"><span class="oe-callout-icon"><i class="fa fa-lightbulb-o" /></span><div><span class="oe-callout-label">Need to pause everything?</span><p>Turn off <strong>Take Contributions Online</strong>. The page closes, and no cards are charged. When you turn it back on, anyone whose payment came due in the meantime is charged once, not once for each payment missed.</p></div></div></div></field>
+    </record>
     <record id="channel_hardship_fund_s4" model="slide.slide">
         <field name="channel_id" ref="channel_hardship_fund" />
         <field name="is_published" eval="True" />
         <field name="name">Setting it up</field>
         <field name="is_category" eval="True" />
-        <field name="sequence">47</field>
+        <field name="sequence">48</field>
     </record>
     <record id="channel_hardship_fund_s4_l1" model="slide.slide">
         <field name="channel_id" ref="channel_hardship_fund" />
         <field name="is_published" eval="True" />
         <field name="name">The fund's settings</field>
         <field name="slide_category">article</field>
-        <field name="sequence">48</field>
+        <field name="sequence">49</field>
         <field name="html_content" type="html"><div class="oe-course-content"><p>Every union runs its fund its own way. A fund manager sets yours in <span class="oe-path">Union › Hardship Fund › Fund Settings</span>.</p><div class="oe-diagram"><img src="/union_elearning_hardship_fund/static/img/settings.png" alt="Fund Settings with who runs the fund, how decisions are made, the limits and the accounts" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>match these to your by-laws.</p></div><ul><li><strong>Run By</strong>: the union itself, or a separate organization. A separate one needs its own company in Odoo, so its money and books stay apart.</li><li><strong>501(c)(3) Charity</strong>: only if it is one. It turns on the complete case record.</li><li><strong>Decisions</strong>: how many votes, whether a voter can also pay, and who's recused.</li><li><strong>Limits</strong>: 0 means no limit.</li><li><strong>Assistance Account</strong> and <strong>Paid From</strong>: Mark Paid won't work until both are chosen. You need accounting rights to see them.</li></ul><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">A small committee?</span><p>Normally the treasurer pays and doesn't vote. If you don't have enough people for that, tick <strong>Can Vote</strong> on the treasurer's seat, set <strong>Votes Needed</strong> to 1, or untick <strong>Payer Can't Have Voted</strong>. Change only what you have to: a second person checking each payment protects everyone.</p></div></div><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">If you import bank statements</span><p>Choose <strong>Outstanding Payments</strong> for Paid From, not the bank account. The payment is then matched when the statement comes in. With the bank account itself, it would be counted twice.</p></div></div></div></field>
     </record>
     <record id="channel_hardship_fund_s4_l2" model="slide.slide">
@@ -109,7 +117,7 @@
         <field name="is_published" eval="True" />
         <field name="name">Building the committee</field>
         <field name="slide_category">article</field>
-        <field name="sequence">49</field>
+        <field name="sequence">50</field>
         <field name="html_content" type="html"><div class="oe-course-content"><p>This works the same for a steward from another facility, or for someone who's never used this system.</p><ol class="oe-steps"><li><p>Open <span class="oe-path">Union › Hardship Fund › Committee</span> and click <strong>New</strong>.</p></li><li><p>Choose the person, or type their name to add them. Enter their email address and <strong>Facility</strong>.</p></li><li><p>Choose their <strong>Role</strong> and when their term starts and ends.</p></li><li><p>Have them sign your confidentiality and conflict of interest agreement. Enter the date in <strong>Agreement Signed</strong>, and attach the signed copy.</p></li><li><p>Click <strong>Give Access</strong>. If they have no login, they're emailed an invitation to choose a password.</p></li></ol><div class="oe-diagram"><img src="/union_elearning_hardship_fund/static/img/committee.png" alt="The Committee list with each member's role, facility, term, agreement date and whether they can open requests" class="img-fluid" /><p class="oe-diagram-caption"><span class="oe-diagram-caption-tag">Screenshot</span>who's on the committee, from where, and until when.</p></div><div class="oe-callout"><span class="oe-callout-icon"><i class="fa fa-info-circle" /></span><div><span class="oe-callout-label">No Give Access button?</span><p>Only an administrator can create logins. Ask them to open this page.</p></div></div><div class="oe-callout oe-callout-warn"><span class="oe-callout-icon"><i class="fa fa-exclamation-triangle" /></span><div><span class="oe-callout-label">Don't give them the Steward right</span><p>It would open your facility's grievances and Weingarten meetings to them. Give Access is all they need.</p></div></div><p>When a term ends, their access ends the next day by itself. If someone leaves early, archive them in the Committee list. A login made only for the committee is closed at the same time.</p></div></field>
     </record>
     <record id="channel_hardship_fund_quiz" model="slide.slide">
@@ -117,7 +125,7 @@
         <field name="is_published" eval="True" />
         <field name="name">Check what you've learned</field>
         <field name="slide_category">quiz</field>
-        <field name="sequence">99</field>
+        <field name="sequence">100</field>
     </record>
     <record id="channel_hardship_fund_q1" model="slide.question">
         <field name="slide_id" ref="channel_hardship_fund_quiz" />
@@ -232,6 +240,29 @@
         <field name="question_id" ref="channel_hardship_fund_q5" />
         <field name="sequence">3</field>
         <field name="text_value">Both lines</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_hardship_fund_q6" model="slide.question">
+        <field name="slide_id" ref="channel_hardship_fund_quiz" />
+        <field name="sequence">6</field>
+        <field name="question">Someone gives $25 on the fund's web page. What do you enter in the books?</field>
+    </record>
+    <record id="channel_hardship_fund_q6_a1" model="slide.answer">
+        <field name="question_id" ref="channel_hardship_fund_q6" />
+        <field name="sequence">1</field>
+        <field name="text_value">A journal entry with the Hardship Fund tag</field>
+        <field name="is_correct" eval="False" />
+    </record>
+    <record id="channel_hardship_fund_q6_a2" model="slide.answer">
+        <field name="question_id" ref="channel_hardship_fund_q6" />
+        <field name="sequence">2</field>
+        <field name="text_value">Nothing: it's recorded for you</field>
+        <field name="is_correct" eval="True" />
+    </record>
+    <record id="channel_hardship_fund_q6_a3" model="slide.answer">
+        <field name="question_id" ref="channel_hardship_fund_q6" />
+        <field name="sequence">3</field>
+        <field name="text_value">Only the card fee</field>
         <field name="is_correct" eval="False" />
     </record>
 </odoo>

@@ -58,8 +58,8 @@ def main():
                     page.click(click)
                     page.mouse.move(2, 400)  # off the button, so no tooltip shows
                 page.wait_for_timeout(1200)
-                if page.query_selector(".o_error_dialog" if dialog else ".o_error_dialog, .modal-content"):
-                    raise RuntimeError(page.inner_text(".modal-content")[:200])
+                if page.query_selector(".o_error_dialog" if dialog else ".o_error_dialog, .modal-content:visible"):
+                    raise RuntimeError(page.inner_text(".modal-content:visible")[:200])
                 target = ROOT / f"union_elearning_{course}" / "static" / "img" / f"{name}.png"
                 target.parent.mkdir(parents=True, exist_ok=True)
                 box = page.query_selector(clip).bounding_box() if clip else None
@@ -111,6 +111,12 @@ def main():
              height=340)
         shot("settings", "hardship_fund", admin,
              f"{A}union_hardship_fund.union_hardship_fund_action/{record(admin, 'union.hardship_fund')}", height=760)
+        if record(admin, "ir.module.module", ("name", "=", "union_hardship_contributions"), ("state", "=", "installed")):
+            visitor = browser.new_page()  # not signed in, as a contributor sees it
+            shot("contribute", "hardship_fund", visitor, "/hardship-fund/contribute", wait="form[action*=contribute]",
+                 clip="#wrap section .col-lg-7", height=1000)
+            shot("contributions", "hardship_fund", admin,  # only fund managers see who gave
+                 f"{A}union_hardship_contributions.contribution_action", clip=".o_action_manager", height=360)
         shot("contract", "setup", dana,
              f"{A}union_base.union_contract_action/{rec('union.contract')}", height=520)
         shot("procedure", "setup", dana, f"{A}union_grievance.union_grievance_track_action/"

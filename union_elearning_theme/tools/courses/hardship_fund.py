@@ -117,6 +117,59 @@ COURSE = {
                      "change."),
                 p("If money arrives as a bank statement line, use the same tag when you match it to the income account."),
             ]),
+            ("Taking contributions online", [
+                p("The fund can have its own page on your website, where anyone can give by card: once, monthly, "
+                  "quarterly or annually. It's separate from payroll, and the employer isn't told who gives."),
+                note("Is it installed?", "This is an optional app, <strong>Hardship Fund Contributions</strong>. If fund "
+                     "managers don't see " + path("Union", "Hardship Fund", "Contributions") + ", ask your "
+                     "administrator about it. The rest of this lesson is for fund managers."),
+                shot(M, "contribute.png", "The contribution page, with a choice of once, monthly, quarterly or annually, "
+                     "suggested amounts, and boxes for a name and email", "what a contributor sees."),
+                p("<strong>Before you open it</strong>"),
+                warn("Check that you're allowed to ask", "Many states require a charity to register before it asks for "
+                     "money. Wait until the fund's filings are through, and ask your attorney if you aren't sure."),
+                steps("Have your administrator connect a <strong>payment provider</strong>, such as Stripe, in the "
+                      "fund's own name. It has to allow saving cards, or people can only give once.",
+                      "In " + path("Union", "Hardship Fund", "Fund Settings") + ", under <strong>Online "
+                      "Contributions</strong>, choose the <strong>Contributions Account</strong> and <strong>Time "
+                      "Zone</strong>. You need accounting rights to see the account.",
+                      "Under <strong>Words on the Page</strong>, make the title, introduction and thank-you text your "
+                      "own. You can also open the page on the website and click <strong>Edit</strong>.",
+                      "Open the <strong>Page Address</strong> and try it with a test card. Until you open it to "
+                      "everyone, only fund managers can see the page.",
+                      "Have your administrator take the payment provider out of test mode. Then turn on <strong>Take "
+                      "Contributions Online</strong>."),
+                warn("Tax-deductible?", "Turn on <strong>Contributions Are Tax-Deductible</strong> only once the IRS has "
+                     "recognized the fund as a 501(c)(3). It changes what the page and every receipt say."),
+                p("<strong>Once it's open</strong>"),
+                shot(M, "contributions.png", "The Contributions list with each contribution's number, date, contributor, "
+                     "frequency and amount", "only fund managers see who gave. The rest of the committee sees the "
+                     "balance."),
+                ul("Each contribution is added to the books and the balance for you, and a receipt is emailed. "
+                   "<strong>Don't enter it again</strong> in Journal Entries.",
+                   "The balance goes up by the full amount given. The provider's fees are recorded when you match its "
+                   "payout to your bank.",
+                   "To refund a contribution, have whoever does the fund's books refund the payment in Accounting. The "
+                   "balance goes down by itself."),
+                p("<strong>Monthly, quarterly and annual contributions</strong>"),
+                p("Their cards are charged automatically. You'll find them in "
+                  + path("Union", "Hardship Fund", "Recurring Contributions") + "."),
+                table(("What happens", "What to do"),
+                      ("Someone wants to change the amount, use a different card or stop",
+                       "Point them to the link in any of their receipts. They don't need a login."),
+                      ("They can't find a receipt, and want to stop",
+                       "Open their recurring contribution and click <strong>Stop</strong>. They're told by email, and "
+                       "only they can start again."),
+                      ("A card is declined",
+                       "Nothing yet. It's tried again after three days, and they're emailed each time. After the third "
+                       "time, payments go on hold until they use a different card."),
+                      ("An annual payment is coming up", "Nothing. They're emailed three weeks before.")),
+                warn("Treat the link like a key", "Anyone with the link in a receipt can change or stop that "
+                     "contribution. Don't forward someone's receipt."),
+                tip("Need to pause everything?", "Turn off <strong>Take Contributions Online</strong>. The page closes, "
+                    "and no cards are charged. When you turn it back on, anyone whose payment came due in the meantime is "
+                    "charged once, not once for each payment missed."),
+            ]),
         ]),
         ("Setting it up", [
             ("The fund's settings", [
@@ -172,5 +225,8 @@ COURSE = {
          ["Their vote counts for the new amount", "Everyone votes again", "The request is denied"], 1),
         ("Which line of a contribution gets the Hardship Fund tag?",
          ["Only the income line", "Only the bank line", "Both lines"], 0),
+        ("Someone gives $25 on the fund's web page. What do you enter in the books?",
+         ["A journal entry with the Hardship Fund tag", "Nothing: it's recorded for you",
+          "Only the card fee"], 1),
     ],
 }
